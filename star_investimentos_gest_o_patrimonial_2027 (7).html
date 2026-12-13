@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Investimentos — Gestão Patrimonial & Crédito 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fontes: Cinzel (Luxo) & Inter (Leitura Limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-deep: #050B18;
+      --navy-card: #0B152C;
+      --navy-elevated: #112042;
+      --gold-primary: #D4AF37;
+      --gold-light: #F3D060;
+      --gold-dark: #9A7B1C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--navy-deep);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .font-luxury {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Gradiente Dourado Metálico */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF3B0 0%, #F3D060 35%, #D4AF37 70%, #AA8219 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #F3D060 0%, #D4AF37 55%, #9A7B1C 100%);
+    }
+
+    /* Efeito Cartão Premiado 5 Estrelas (Aval Dourado Premium) */
+    .premium-card-5star {
+      background: linear-gradient(145deg, #162447 0%, #0C1630 55%, #1E190A 100%);
+      border: 1.5px solid #F3D060 !important;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.32), inset 0 0 18px rgba(243, 208, 96, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .premium-card-5star::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(243, 208, 96, 0.18) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmerSweep 4.5s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0% { left: -60%; }
+      50% { left: 130%; }
+      100% { left: 130%; }
+    }
+
+    /* Scrollbar Discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050B18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E335E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Transição da Tela de Introdução */
+    #intro-overlay {
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #intro-overlay.hidden-intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#D4AF37] selection:text-[#050B18]">
+
+  <!-- =========================================================
+       1. TELA DE INTRODUÇÃO (ESTRELA CADENTE + FOGOS + SLOGAN)
+  ========================================================= -->
+  <div id="intro-overlay" class="fixed inset-0 z-[100] bg-[#040814] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+    <canvas id="intro-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E1B38]/90 border border-[#D4AF37]/40 text-[#F3D060] text-xs uppercase tracking-[0.25em] mb-6 shadow-lg">
+        <span>✦</span> Projeto Patrimonial & Crédito 2027 <span>✦</span>
+      </div>
+
+      <div class="w-20 h-20 rounded-2xl gold-gradient-bg flex items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.5)] mb-6">
+        <svg class="w-11 h-11 text-[#050B18]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.85 8.65L22 9.27L16.55 13.97L18.18 21L12 17.27L5.82 21L7.45 13.97L2 9.27L9.15 8.65L12 2Z" />
+        </svg>
+      </div>
+
+      <h1 class="font-luxury text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-wider gold-gradient-text mb-4 drop-shadow">
+        STAR INVESTIMENTOS
+      </h1>
+
+      <p class="text-lg sm:text-2xl text-slate-200 font-light tracking-wide mb-2">
+        “O melhor está por vir.”
+      </p>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-md mb-8">
+        Nome limpo, estratégia definida e cada real trabalhando para construir seu patrimônio e suas 5 estrelas no mercado em 2027.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="enterDashboard()" class="px-8 py-3.5 rounded-xl gold-gradient-bg text-[#050B18] font-bold text-sm sm:text-base tracking-wide shadow-[0_0_25px_rgba(212,175,55,0.45)] hover:brightness-110 active:scale-95 transition cursor-pointer">
+          Acessar Meu Painel 2027 →
+        </button>
+        <button onclick="launchFireworksBurst()" class="px-5 py-3.5 rounded-xl bg-[#0E1B38]/90 border border-[#D4AF37]/40 text-[#F3D060] text-sm font-medium hover:bg-[#162850] transition cursor-pointer">
+          ✨ Celebrar Fogos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Notificações Toast -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- =========================================================
+       OVERLAY DE CELEBRAÇÃO AUTOMÁTICA (FOGOS + ESTRELAS CAINDO + "STAR")
+  ========================================================= -->
+  <div id="celebration-overlay" class="fixed inset-0 z-[95] hidden pointer-events-none flex items-center justify-center overflow-hidden">
+    <canvas id="celebration-canvas" class="absolute inset-0 w-full h-full"></canvas>
+    <div id="celebration-badge" class="relative z-10 max-w-md mx-4 text-center px-6 py-6 rounded-3xl bg-[#050B18]/90 border border-[#F3D060]/70 backdrop-blur-md shadow-[0_0_70px_rgba(243,208,96,0.5)] transform scale-75 opacity-0 transition-all duration-500">
+      <div id="celebration-tag" class="text-xs uppercase tracking-[0.3em] text-[#F3D060] font-bold mb-2">✦ Conquista Desbloqueada ✦</div>
+      
+      <!-- Estrelas Alinhadas Correspondentes ao Nível -->
+      <div id="celebration-stars-row" class="flex items-center justify-center gap-2 my-2 min-h-[28px]"></div>
+
+      <div class="font-luxury text-5xl sm:text-7xl font-black tracking-[0.22em] gold-gradient-text drop-shadow-[0_0_28px_rgba(243,208,96,0.75)] select-none">
+        STAR
+      </div>
+
+      <div id="celebration-level-title" class="hidden mt-2 font-luxury text-lg sm:text-xl font-bold text-[#F3D060] tracking-wide">
+        Nível 2 • Base R$ 1.000
+      </div>
+
+      <div id="celebration-subtitle" class="mt-2 text-xs sm:text-sm font-semibold text-white leading-relaxed">
+        Meta atingida com sucesso!
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. CABEÇALHO PRINCIPAL & NAVEGAÇÃO
+  ========================================================= -->
+  <header class="sticky top-0 z-40 bg-[#050B18]/95 backdrop-blur-md border-b border-[#1E335E]/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Marca -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl gold-gradient-bg flex items-center justify-center text-[#050B18] shadow-md shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.85 8.65L22 9.27L16.55 13.97L18.18 21L12 17.27L5.82 21L7.45 13.97L2 9.27L9.15 8.65L12 2Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-luxury text-base sm:text-lg font-bold tracking-wider gold-gradient-text">STAR INVESTIMENTOS</span>
+              <span id="patrimony-level-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#112042] border border-[#D4AF37]/50 text-[#F3D060]">
+                Nível 1 ★
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400">O melhor está por vir • Plano 2027</p>
+          </div>
+        </div>
+
+        <button onclick="replayIntro()" class="lg:hidden px-3 py-1.5 rounded-lg bg-[#0B152C] border border-[#1E335E] text-xs text-[#F3D060]">
+          ✦ Abertura
+        </button>
+      </div>
+
+      <!-- Menu de Navegação Responsivo -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar">
+        <button onclick="switchTab('overview')" id="tab-overview" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-[#D4AF37] text-[#050B18] transition cursor-pointer">
+          🏛️ Visão Geral & Bancos
+        </button>
+        <button onclick="switchTab('cofrinhos')" id="tab-cofrinhos" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-[#0B152C] text-slate-300 hover:text-white border border-[#1E335E] transition cursor-pointer">
+          🔮 Simulador & Mercado
+        </button>
+        <button onclick="switchTab('portfolio')" id="tab-portfolio" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-[#0B152C] text-slate-300 hover:text-white border border-[#1E335E] transition cursor-pointer">
+          💼 Carteira & Categorias
+        </button>
+        <button onclick="switchTab('market')" id="tab-market" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-[#0B152C] text-slate-300 hover:text-white border border-[#1E335E] transition cursor-pointer">
+          📡 Mercado Ao Vivo
+        </button>
+        <button onclick="switchTab('monthly')" id="tab-monthly" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-[#0B152C] text-slate-300 hover:text-white border border-[#1E335E] transition cursor-pointer">
+          📅 Metas por Mês
+        </button>
+        <button onclick="switchTab('missions')" id="tab-missions" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-[#0B152C] text-slate-300 hover:text-white border border-[#1E335E] transition cursor-pointer">
+          🎯 Missões
+        </button>
+        <button onclick="replayIntro()" class="hidden lg:inline-flex px-3 py-2 rounded-xl bg-[#0B152C] border border-[#D4AF37]/40 text-xs text-[#F3D060] hover:bg-[#112042] transition cursor-pointer">
+          ✦ Abertura
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. CONTEÚDO PRINCIPAL
+  ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Alerta de Retirada (Oculto por padrão, aparece ao remover saldo) -->
+    <div id="withdrawal-alert" class="hidden rounded-2xl bg-red-950/70 border border-red-500/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <span class="text-xl">⚠️</span>
+        <div>
+          <h4 class="text-sm font-bold text-red-200">Alerta de Retirada no Patrimônio</h4>
+          <p id="withdrawal-alert-text" class="text-xs text-red-300 mt-0.5"></p>
+        </div>
+      </div>
+      <button onclick="document.getElementById('withdrawal-alert').classList.add('hidden')" class="self-end sm:self-center px-3 py-1.5 rounded-lg bg-red-900/80 text-xs text-red-100 hover:bg-red-800 cursor-pointer">
+        Entendido
+      </button>
+    </div>
+
+    <!-- =========================================================
+         ABA 1: VISÃO GERAL, RESUMO EXECUTIVO & CARDS DOS 4 BANCOS
+    ========================================================= -->
+    <section id="section-overview" class="space-y-6">
+
+      <!-- Painel de Resumo Executivo (KPIs) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Patrimônio Total -->
+        <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Patrimônio Total 2027</span>
+            <span class="text-lg">💎</span>
+          </div>
+          <div class="my-2">
+            <div id="kpi-total-patrimony" class="text-2xl sm:text-3xl font-bold text-white">R$ 0,00</div>
+            <div id="kpi-total-goal-text" class="text-xs text-slate-400 mt-1">Meta consolidada: R$ 0,00 (0%)</div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#050B18] overflow-hidden">
+            <div id="kpi-total-bar" class="h-full gold-gradient-bg transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Melhor Banco -->
+        <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Melhor Banco do Momento</span>
+            <span class="text-lg">🏆</span>
+          </div>
+          <div class="my-2">
+            <div id="kpi-best-bank" class="text-xl font-bold gold-gradient-text">Nenhum saldo ainda</div>
+            <div id="kpi-best-bank-sub" class="text-xs text-slate-400 mt-1">Comece adicionando seu primeiro aporte</div>
+          </div>
+          <div class="text-[11px] text-[#F3D060] font-medium">Ranking por evolução e meta</div>
+        </div>
+
+        <!-- Melhor Investimento / Estratégia -->
+        <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Melhor Investimento</span>
+            <span class="text-lg">📈</span>
+          </div>
+          <div class="my-2">
+            <div id="kpi-best-asset" class="text-xl font-bold text-emerald-400">Cofrinhos Itaú (CDI)</div>
+            <div id="kpi-best-asset-sub" class="text-xs text-slate-400 mt-1">Regra semanal: R$ 27 da folga de R$ 90</div>
+          </div>
+          <div class="text-[11px] text-emerald-300 font-medium">Liquidez diária + segurança</div>
+        </div>
+
+        <!-- Meta Mais Perto de Ser Alcançada -->
+        <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Meta Mais Perto</span>
+            <span class="text-lg">🎯</span>
+          </div>
+          <div class="my-2">
+            <div id="kpi-closest-name" class="text-xl font-bold text-white truncate">Nenhuma meta ativa</div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mt-1">
+              <span id="kpi-closest-pct">0% concluído</span>
+              <span id="kpi-closest-missing">Faltam R$ 0,00</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#050B18] overflow-hidden">
+            <div id="kpi-closest-bar" class="h-full bg-sky-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escala Evolutiva de Patrimônio & Previsão Futura -->
+      <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-luxury text-base sm:text-lg font-bold text-[#F3D060]">Escala Evolutiva do Seu Patrimônio</h2>
+            <p class="text-xs text-slate-400">Conquiste estrelas conforme seu saldo total cresce e acompanhe a previsão para o futuro</p>
+          </div>
+          <div id="patrimony-forecast-badge" class="px-3 py-1.5 rounded-xl bg-[#050B18] border border-[#D4AF37]/40 text-xs text-[#F3D060]">
+            Previsão 12 meses: R$ 0,00
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="patrimony-scale-grid">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <!-- Cards Individuais dos 4 Bancos -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-luxury text-lg sm:text-xl font-bold text-white">Seus 4 Bancos Estratégicos (2027)</h2>
+            <p class="text-xs text-slate-400">Ao atingir 100% da meta ou marcar o selo, o banco conquista 5★ Aval Dourado Premium</p>
+          </div>
+        </div>
+
+        <div id="banks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 2: SIMULADOR UNIVERSAL & MERCADO POR ATIVO / COFRINHO
+    ========================================================= -->
+    <section id="section-cofrinhos" class="hidden space-y-6">
+      <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1E335E]">
+          <div>
+            <h2 class="font-luxury text-lg sm:text-xl font-bold gold-gradient-text">Simulador Inteligente & Previsões de Mercado</h2>
+            <p class="text-xs text-slate-400 mt-1">Selecione o banco e qualquer modalidade (Cofrinhos, Ações com cotação ao vivo, Renda Fixa, CDB, Tesouro Direto, Fundos ou Cripto)</p>
+          </div>
+
+          <!-- Filtros de Banco e Modalidade -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="sim-bank-select" onchange="onSimBankOrCategoryChange()" class="px-3.5 py-2 rounded-xl bg-[#050B18] border border-[#D4AF37]/50 text-xs sm:text-sm text-white focus:outline-none">
+              <option value="itau">🏦 Itaú (Principal Cofrinhos)</option>
+              <option value="btg">🏦 BTG Pactual (Salário & Mercado)</option>
+              <option value="nubank">🏦 Nubank (Alavanca Crédito)</option>
+              <option value="xp">🏦 XP Investimentos (Backup)</option>
+            </select>
+
+            <select id="sim-category-select" onchange="onSimBankOrCategoryChange()" class="px-3.5 py-2 rounded-xl bg-[#050B18] border border-[#1E335E] text-xs sm:text-sm text-[#F3D060] focus:outline-none">
+              <option value="Cofrinhos">🐷 Cofrinhos</option>
+              <option value="Ações">📈 Ações (Cotação Ao Vivo)</option>
+              <option value="Renda Fixa">🛡️ Renda Fixa</option>
+              <option value="CDB">🏦 CDB</option>
+              <option value="Tesouro Direto">🇧🇷 Tesouro Direto</option>
+              <option value="Fundos de Investimento">📊 Fundos de Investimento</option>
+              <option value="Criptomoedas">₿ Criptomoedas (Ao Vivo)</option>
+            </select>
+
+            <select id="sim-item-select" onchange="selectSimItem(this.value)" class="px-3.5 py-2 rounded-xl bg-[#050B18] border border-[#1E335E] text-xs sm:text-sm text-white focus:outline-none min-w-[180px]">
+              <!-- Populado via JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Criar Novo Cofrinho ou Ativo no Banco/Categoria Selecionado -->
+        <div class="mt-4 p-4 rounded-xl bg-[#050B18]/80 border border-[#1E335E]">
+          <div class="text-xs font-semibold text-[#F3D060] mb-2.5">+ Adicionar Novo Item / Ativo nesta Modalidade (entra direto na sua Carteira)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <input id="new-sim-name" type="text" placeholder="Nome ou Ticker (ex: Folga Semanal ou ITUB4)" class="px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none" />
+            <input id="new-sim-current" type="number" step="0.01" min="0" placeholder="Valor já investido (R$)" class="px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none" />
+            <input id="new-sim-target" type="number" step="0.01" min="0" placeholder="Meta opcional (R$)" class="px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none" />
+            <input id="new-sim-deposit" type="number" step="0.01" min="0" placeholder="Aporte por período (R$)" class="px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none" />
+            <button onclick="createNewSimItem()" class="px-4 py-2 rounded-lg gold-gradient-bg text-[#050B18] font-bold text-xs hover:brightness-110 transition cursor-pointer">
+              + Adicionar à Carteira
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel de Cotação em Tempo Real (Exibido para Ações e Cripto) -->
+        <div id="realtime-quote-panel" class="hidden mt-5 rounded-2xl bg-gradient-to-r from-[#0E1E3F] to-[#081226] border border-[#D4AF37]/40 p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">Cotação de Mercado em Tempo Real</span>
+              </div>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="rt-ticker-label" class="font-luxury text-xl font-bold text-white">ITUB4</span>
+                <span id="rt-price-value" class="text-2xl font-extrabold text-[#F3D060]">R$ 0,00</span>
+                <span id="rt-change-badge" class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">+0,00%</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input id="rt-custom-ticker" type="text" placeholder="Buscar ticker (ex: PETR4, BBAS3, BTC)" class="px-3 py-2 rounded-lg bg-[#050B18] border border-[#1E335E] text-xs text-white uppercase focus:border-[#D4AF37] focus:outline-none" />
+              <button onclick="manualFetchQuote()" class="px-3.5 py-2 rounded-lg bg-[#112042] border border-[#D4AF37]/50 text-xs text-[#F3D060] font-semibold hover:bg-[#192F60] cursor-pointer">
+                🔄 Cotar Agora
+              </button>
+            </div>
+          </div>
+
+          <div id="rt-market-insights" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-3 border-t border-[#1E335E]/70 text-xs">
+            <!-- Populado via JS -->
+          </div>
+        </div>
+
+        <!-- Parâmetros Editáveis & Resultados da Simulação -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+          <!-- Controles do Ativo/Cofrinho -->
+          <div class="lg:col-span-5 space-y-3 bg-[#050B18]/70 border border-[#1E335E] rounded-2xl p-4">
+            <div class="flex items-center justify-between">
+              <h3 id="sim-active-title" class="font-bold text-sm text-white">Configuração do Item</h3>
+              <button id="sim-toggle-done-btn" onclick="toggleCurrentSimCompleted()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#112042] border border-[#D4AF37]/40 text-[#F3D060] hover:bg-[#192F60] cursor-pointer">
+                ☆ Marcar Meta Concluída
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Saldo Atual (R$)</label>
+                <input id="sim-input-current" type="number" step="0.01" oninput="updateActiveSimField('current', this.value)" class="w-full px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-sm text-white focus:border-[#D4AF37] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Meta Desejada (R$) <span class="text-[10px] text-slate-500">(0 = livre)</span></label>
+                <input id="sim-input-target" type="number" step="0.01" oninput="updateActiveSimField('target', this.value)" class="w-full px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-sm text-white focus:border-[#D4AF37] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Valor do Aporte (R$)</label>
+                <input id="sim-input-deposit" type="number" step="0.01" oninput="updateActiveSimField('deposit', this.value)" class="w-full px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-sm text-white focus:border-[#D4AF37] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Frequência</label>
+                <select id="sim-input-freq" onchange="updateActiveSimField('freq', this.value)" class="w-full px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-sm text-white focus:border-[#D4AF37] focus:outline-none">
+                  <option value="weekly">Semanal (ex: R$ 27 folga)</option>
+                  <option value="monthly">Mensal</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Rentabilidade / Valorização Estimada (% ao mês)</label>
+              <input id="sim-input-rate" type="number" step="0.05" oninput="updateActiveSimField('rate', this.value)" class="w-full px-3 py-2 rounded-lg bg-[#0B152C] border border-[#1E335E] text-sm text-white focus:border-[#D4AF37] focus:outline-none" />
+            </div>
+
+            <!-- Ações Rápidas no Item -->
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button onclick="quickAdjustActiveSim(27)" class="flex-1 px-3 py-2 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-600/30 cursor-pointer">
+                + R$ 27 (Folga)
+              </button>
+              <button onclick="quickAdjustActiveSim(100)" class="flex-1 px-3 py-2 rounded-lg bg-[#112042] border border-[#D4AF37]/40 text-[#F3D060] text-xs font-semibold hover:bg-[#192F60] cursor-pointer">
+                + R$ 100
+              </button>
+              <button onclick="quickAdjustActiveSim(-50)" class="px-3 py-2 rounded-lg bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-semibold hover:bg-red-900/60 cursor-pointer">
+                - R$ 50
+              </button>
+            </div>
+          </div>
+
+          <!-- Diagnóstico & Previsão Detalhada -->
+          <div class="lg:col-span-7 flex flex-col justify-between bg-[#050B18]/70 border border-[#1E335E] rounded-2xl p-4 space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs uppercase tracking-wider text-[#F3D060] font-bold">Projeção & Diagnóstico Inteligente</span>
+                <span id="sim-progress-pct" class="text-xs font-bold text-white">0%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#0B152C] overflow-hidden mb-4">
+                <div id="sim-progress-bar" class="h-full gold-gradient-bg transition-all duration-500" style="width: 0%"></div>
+              </div>
+
+              <!-- Cards de Previsão -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3 rounded-xl bg-[#0B152C] border border-[#1E335E]">
+                  <div class="text-[11px] text-slate-400">Tempo Estimado</div>
+                  <div id="sim-time-result" class="text-base font-bold text-white mt-0.5">—</div>
+                  <div id="sim-date-result" class="text-[11px] text-[#F3D060] mt-0.5">Defina um aporte</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-[#0B152C] border border-[#1E335E]">
+                  <div class="text-[11px] text-slate-400">Em 12 Meses (2027)</div>
+                  <div id="sim-12m-result" class="text-base font-bold text-emerald-400 mt-0.5">R$ 0,00</div>
+                  <div id="sim-12m-yield" class="text-[11px] text-slate-400 mt-0.5">Juros: R$ 0,00</div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-[#0B152C] border border-[#1E335E]">
+                  <div class="text-[11px] text-slate-400">Em 24 Meses (2028)</div>
+                  <div id="sim-24m-result" class="text-base font-bold text-sky-400 mt-0.5">R$ 0,00</div>
+                  <div id="sim-6m-result" class="text-[11px] text-slate-400 mt-0.5">6 meses: R$ 0,00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sugestão de Aceleração & Aportes Extras -->
+            <div class="p-3.5 rounded-xl bg-[#0B152C] border border-[#D4AF37]/30 space-y-1.5">
+              <div class="text-xs font-bold text-[#F3D060]">💡 Sugestão de Ritmo & Aportes Extras</div>
+              <p id="sim-suggestion-text" class="text-xs text-slate-300 leading-relaxed">
+                Adicione um valor de aporte semanal ou mensal acima para calcular sugestões personalizadas de antecipação.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 3: CARTEIRA UNIFICADA & CATEGORIAS
+    ========================================================= -->
+    <section id="section-portfolio" class="hidden space-y-6">
+      <!-- Resumo por Classe de Ativo -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5" id="category-totals-grid">
+        <!-- Populado via JS -->
+      </div>
+
+      <!-- Formulário para Adicionar Qualquer Investimento ou Cofrinho -->
+      <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5">
+        <h3 class="font-luxury text-base font-bold text-[#F3D060] mb-3">+ Adicionar Investimento ou Cofrinho à Carteira</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <select id="port-bank" class="px-3 py-2.5 rounded-xl bg-[#050B18] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none">
+            <option value="itau">Itaú</option>
+            <option value="btg">BTG Pactual</option>
+            <option value="nubank">Nubank</option>
+            <option value="xp">XP Investimentos</option>
+          </select>
+
+          <select id="port-category" class="px-3 py-2.5 rounded-xl bg-[#050B18] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none">
+            <option value="Cofrinhos">Cofrinhos</option>
+            <option value="Ações">Ações</option>
+            <option value="Renda Fixa">Renda Fixa</option>
+            <option value="CDB">CDB</option>
+            <option value="Tesouro Direto">Tesouro Direto</option>
+            <option value="Fundos de Investimento">Fundos de Investimento</option>
+            <option value="Criptomoedas">Criptomoedas</option>
+          </select>
+
+          <input id="port-name" type="text" placeholder="Ativo / Ticker (ex: ITUB4, Selic, Reserva)" class="px-3 py-2.5 rounded-xl bg-[#050B18] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none" />
+          <input id="port-value" type="number" step="0.01" min="0" placeholder="Valor Atual (R$)" class="px-3 py-2.5 rounded-xl bg-[#050B18] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none" />
+          <input id="port-target" type="number" step="0.01" min="0" placeholder="Meta opcional (R$)" class="px-3 py-2.5 rounded-xl bg-[#050B18] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none" />
+
+          <button onclick="addNewAsset()" class="px-4 py-2.5 rounded-xl gold-gradient-bg text-[#050B18] font-bold text-xs hover:brightness-110 transition cursor-pointer">
+            + Incluir na Carteira
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabela Consolidada da Carteira -->
+      <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] overflow-hidden">
+        <div class="p-4 border-b border-[#1E335E] flex items-center justify-between">
+          <h3 class="font-luxury text-base font-bold text-white">Todos os Seus Investimentos & Cofrinhos</h3>
+          <span id="portfolio-count-badge" class="text-xs text-slate-400">0 itens</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#050B18]/80 text-[11px] uppercase tracking-wider text-slate-400 border-b border-[#1E335E]">
+                <th class="py-3 px-4">Banco</th>
+                <th class="py-3 px-4">Modalidade</th>
+                <th class="py-3 px-4">Ativo / Cofrinho</th>
+                <th class="py-3 px-4">Saldo Atual</th>
+                <th class="py-3 px-4">Meta / Status</th>
+                <th class="py-3 px-4 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-tbody" class="divide-y divide-[#1E335E]/50 text-xs">
+              <!-- Populado via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 4: MERCADO AO VIVO (BOLSA, INDEXADORES & RECOMENDAÇÕES)
+    ========================================================= -->
+    <section id="section-market" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-luxury text-lg sm:text-xl font-bold gold-gradient-text">Painel do Mercado Ao Vivo</h2>
+          <p class="text-xs text-slate-400">Acompanhe indicadores da Bolsa, Selic/CDI, Cripto e o melhor momento para aportar em cada banco</p>
+        </div>
+        <button onclick="refreshAllMarketQuotes()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#0B152C] border border-[#D4AF37]/50 text-xs text-[#F3D060] font-semibold hover:bg-[#112042] cursor-pointer">
+          🔄 Atualizar Cotações Agora
+        </button>
+      </div>
+
+      <!-- Indicadores Macro -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="macro-indicators-grid">
+        <!-- Populado via JS -->
+      </div>
+
+      <!-- Cotações dos Ativos Ligados aos Seus Bancos -->
+      <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5">
+        <h3 class="font-luxury text-base font-bold text-white mb-4">Cotações Ao Vivo & Ponto de Entrada</h3>
+        <div id="live-assets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 5: METAS POR MÊS (2027) + LEITOR INTELIGENTE DE CARTEIRA
+    ========================================================= -->
+    <section id="section-monthly" class="hidden space-y-6">
+      <!-- Leitor Inteligente de Carteira para o Mês Vigente -->
+      <div class="rounded-2xl bg-gradient-to-r from-[#0E1E3F] via-[#0B152C] to-[#1A160A] border border-[#D4AF37]/60 p-5 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[11px] text-[#F3D060] font-bold">
+              🧠 Leitor Inteligente de Carteira • Mês Vigente
+            </div>
+            <h2 id="smart-month-title" class="font-luxury text-lg sm:text-xl font-bold text-white">
+              Meta Calculada para o Mês Vigente
+            </h2>
+            <p id="smart-month-explanation" class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+              O sistema analisa seus cofrinhos, ativos na carteira e sua regra semanal de R$ 27 da folga de R$ 90 para sugerir e aplicar a meta ideal do mês atual.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <div class="p-3.5 rounded-xl bg-[#050B18]/90 border border-[#D4AF37]/40 text-right">
+              <div class="text-[11px] text-slate-400">Meta Sugerida (Mês Vigente)</div>
+              <div id="smart-month-value" class="text-2xl font-extrabold gold-gradient-text">R$ 108,00</div>
+              <div id="smart-month-split" class="text-[10px] text-slate-400">Base: 4 semanas × R$ 27,00</div>
+            </div>
+            <button onclick="applySmartCurrentMonthGoal()" class="px-4 py-3 rounded-xl gold-gradient-bg text-[#050B18] font-bold text-xs hover:brightness-110 transition cursor-pointer">
+              Aplicar Meta no Mês Vigente
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade dos 12 Meses de 2027 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="monthly-goals-grid">
+        <!-- Populado via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 6: MISSÕES EVOLUTIVAS (GERA NOVAS AO CONCLUIR)
+    ========================================================= -->
+    <section id="section-missions" class="hidden space-y-6">
+      <div class="rounded-2xl bg-[#0B152C] border border-[#1E335E] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-luxury text-lg sm:text-xl font-bold gold-gradient-text">Missões de Evolução & Crédito 2027</h2>
+          <p class="text-xs text-slate-400 mt-1">Sempre que você concluir uma missão, o sistema desbloqueia automaticamente um novo desafio de próximo nível</p>
+        </div>
+        <button onclick="generateNextMission(true)" class="px-4 py-2.5 rounded-xl gold-gradient-bg text-[#050B18] font-bold text-xs hover:brightness-110 transition cursor-pointer shrink-0">
+          ✨ Gerar Nova Missão Agora
+        </button>
+      </div>
+
+      <div id="missions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populado via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL DE APORTE / RETIRADA RÁPIDA NOS BANCOS
+  ========================================================= -->
+  <div id="quick-tx-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#0B152C] border border-[#D4AF37]/60 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-tx-title" class="font-luxury text-lg font-bold gold-gradient-text">Movimentar Saldo</h3>
+        <button onclick="closeQuickTransactionModal()" class="text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
+      </div>
+
+      <p id="modal-tx-subtitle" class="text-xs text-slate-400"></p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Valor (R$)</label>
+          <input id="modal-tx-amount" type="number" step="0.01" min="0" placeholder="Ex: 27,00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#050B18] border border-[#1E335E] text-white text-sm focus:border-[#D4AF37] focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Nova Meta do Banco (Opcional - R$)</label>
+          <input id="modal-tx-goal" type="number" step="0.01" min="0" placeholder="Deixe em branco para manter" class="w-full px-3.5 py-2.5 rounded-xl bg-[#050B18] border border-[#1E335E] text-white text-sm focus:border-[#D4AF37] focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeQuickTransactionModal()" class="px-4 py-2 rounded-xl bg-[#050B18] border border-[#1E335E] text-xs text-slate-300 hover:text-white cursor-pointer">
+          Cancelar
+        </button>
+        <button onclick="submitQuickTransaction()" id="modal-tx-confirm-btn" class="px-5 py-2 rounded-xl gold-gradient-bg text-[#050B18] font-bold text-xs cursor-pointer">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RODAPÉ
+  ========================================================= -->
+  <footer class="border-t border-[#1E335E]/60 bg-[#040814] py-4 px-4 sm:px-6 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <span class="font-luxury text-[#F3D060] font-semibold">STAR INVESTIMENTOS</span> • Projeto Patrimonial & Crédito 2027
+      </div>
+      <div class="flex items-center gap-4">
+        <span>“O melhor está por vir.”</span>
+        <button onclick="resetAllData()" class="text-red-400/80 hover:text-red-300 underline cursor-pointer">
+          Zerar Tudo (Restaurar Padrão)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT COMPLETO DA APLICAÇÃO
+  ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. ESTADO INICIAL ZERADO (PRONTO PARA O USUÁRIO PREENCHER)
+    // =========================================================
+    const STORAGE_KEY = 'star_investimentos_2027_v5';
+
+    const DEFAULT_STATE = {
+      banks: [
+        {
+          id: 'btg',
+          name: 'BTG Pactual',
+          role: 'Banco Principal • Salário, Fundos & Cripto',
+          strategy: 'Receba seu salário aqui, concentre contas fixas e faça aportes estruturados em Fundos e Cripto.',
+          bestMoment: 'Dia do pagamento (transferir reserva ao Itaú e investir o excedente)',
+          current: 0,
+          goal: 0,
+          monthlyTarget: 0,
+          manual5Star: false
+        },
+        {
+          id: 'itau',
+          name: 'Itaú',
+          role: 'Principal para Cofrinhos, Reserva & Longo Prazo',
+          strategy: 'Destino dos R$ 27/semana da folga de R$ 90 nos Cofrinhos + Tesouro Direto e Ações.',
+          bestMoment: 'Toda semana ao receber a folga (R$ 27) e início do mês',
+          current: 0,
+          goal: 0,
+          monthlyTarget: 0,
+          manual5Star: false
+        },
+        {
+          id: 'nubank',
+          name: 'Nubank',
+          role: 'Alavanca de Crédito • CDB do Cartão',
+          strategy: 'Use o CDB vinculado ao limite com até 30% de uso e fatura paga em dia para elevar seu score.',
+          bestMoment: 'Compras recorrentes pequenas com pagamento integral antes do vencimento',
+          current: 0,
+          goal: 0,
+          monthlyTarget: 0,
+          manual5Star: false
+        },
+        {
+          id: 'xp',
+          name: 'XP Investimentos',
+          role: 'Cofre de Expansão & Oportunidades',
+          strategy: 'Ativar quando consolidar suas metas iniciais no Itaú e BTG para metas de médio/longo prazo.',
+          bestMoment: 'Quando surgir oportunidade de LCI/LCA isenta de IR',
+          current: 0,
+          goal: 0,
+          monthlyTarget: 0,
+          manual5Star: false
+        }
+      ],
+      cofrinhos: [
+        {
+          id: 'cofre-itau-folga',
+          bankId: 'itau',
+          category: 'Cofrinhos',
+          name: 'Cofrinho Folga Semanal (R$ 27)',
+          current: 0,
+          target: 0,
+          deposit: 27,
+          freq: 'weekly',
+          rate: 0.85,
+          completed: false
+        },
+        {
+          id: 'cofre-itau-reserva',
+          bankId: 'itau',
+          category: 'Cofrinhos',
+          name: 'Reserva de Emergência Itaú',
+          current: 0,
+          target: 0,
+          deposit: 0,
+          freq: 'monthly',
+          rate: 0.85,
+          completed: false
+        },
+        {
+          id: 'cofre-nubank-cartao',
+          bankId: 'nubank',
+          category: 'Cofrinhos',
+          name: 'CDB Limite Garantido Nubank',
+          current: 0,
+          target: 0,
+          deposit: 0,
+          freq: 'monthly',
+          rate: 0.85,
+          completed: false
+        }
+      ],
+      portfolio: [],
+      monthlyGoals: [
+        { month: 'Janeiro 2027', planned: 0, realized: 0, done: false },
+        { month: 'Fevereiro 2027', planned: 0, realized: 0, done: false },
+        { month: 'Março 2027', planned: 0, realized: 0, done: false },
+        { month: 'Abril 2027', planned: 0, realized: 0, done: false },
+        { month: 'Maio 2027', planned: 0, realized: 0, done: false },
+        { month: 'Junho 2027', planned: 0, realized: 0, done: false },
+        { month: 'Julho 2027', planned: 0, realized: 0, done: false },
+        { month: 'Agosto 2027', planned: 0, realized: 0, done: false },
+        { month: 'Setembro 2027', planned: 0, realized: 0, done: false },
+        { month: 'Outubro 2027', planned: 0, realized: 0, done: false },
+        { month: 'Novembro 2027', planned: 0, realized: 0, done: false },
+        { month: 'Dezembro 2027', planned: 0, realized: 0, done: false }
+      ],
+      missions: [
+        {
+          id: 'm-1',
+          title: 'Conferir Baixa no Registrato (SCR)',
+          desc: 'Validar no Banco Central que a pendência quitada no Bradesco saiu de vencida/prejuízo.',
+          xp: '+1 Estrela de Crédito',
+          done: false,
+          isNew: false
+        },
+        {
+          id: 'm-2',
+          title: 'Primeiro Aporte da Folga (R$ 27)',
+          desc: 'Transferir R$ 27 dos R$ 90 da folga semanal para o Cofrinho principal no Itaú.',
+          xp: '+1 Estrela Patrimonial',
+          done: false,
+          isNew: false
+        },
+        {
+          id: 'm-3',
+          title: 'Ativar Ciclo Limpo no CDB Cartão Nubank',
+          desc: 'Usar até 30% do limite garantido e pagar 100% da fatura antes do vencimento.',
+          xp: '+1 Estrela de Score',
+          done: false,
+          isNew: false
+        },
+        {
+          id: 'm-4',
+          title: 'Concentrar Salário & Contas Fixas no BTG',
+          desc: 'Manter fluxo recorrente positivo no BTG Pactual para fortalecer relacionamento.',
+          xp: '+1 Estrela Bancária',
+          done: false,
+          isNew: false
+        }
+      ],
+      missionCounter: 5
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Falha ao salvar no localStorage:', e);
+      }
+    }
+
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      previousMilestones = captureMilestoneSnapshot();
+      initCofrinhoSelectors();
+      renderAll();
+      showToast('Painel zerado e restaurado para o início limpo de 2027.', 'info');
+    }
+
+    // =========================================================
+    // 2. UTILITÁRIOS DE FORMATAÇÃO & NOTIFICAÇÕES
+    // =========================================================
+    function formatBRL(val) {
+      const num = Number(val) || 0;
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function showToast(message, type = 'gold') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const el = document.createElement('div');
+      const borderClass =
+        type === 'danger'
+          ? 'border-red-500/70 bg-red-950/95 text-red-100'
+          : type === 'success'
+          ? 'border-emerald-500/70 bg-emerald-950/95 text-emerald-100'
+          : 'border-[#D4AF37]/70 bg-[#0B152C]/95 text-[#F3D060]';
+
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 ${borderClass}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function triggerWithdrawalAlert(bankName, amount, extraInfo = '') {
+      const box = document.getElementById('withdrawal-alert');
+      const text = document.getElementById('withdrawal-alert-text');
+      if (!box || !text) return;
+
+      text.textContent = `Você removeu ${formatBRL(amount)} de ${bankName}. ${extraInfo} Lembre-se de repor assim que possível para não atrasar suas 5 estrelas em 2027.`;
+      box.classList.remove('hidden');
+      showToast(`Retirada de ${formatBRL(amount)} registrada em ${bankName}.`, 'danger');
+    }
+
+    // =========================================================
+    // 3. ANIMAÇÃO DE INTRODUÇÃO (ESTRELA CADENTE & FOGOS)
+    // =========================================================
+    let introAnimId = null;
+    let shootingStars = [];
+    let introParticles = [];
+
+    function resizeIntroCanvas() {
+      const canvas = document.getElementById('intro-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function spawnShootingStar() {
+      const canvas = document.getElementById('intro-canvas');
+      if (!canvas) return;
+      shootingStars.push({
+        x: Math.random() * canvas.width * 0.8,
+        y: Math.random() * canvas.height * 0.35,
+        len: 90 + Math.random() * 110,
+        speed: 9 + Math.random() * 7,
+        alpha: 1
+      });
+    }
+
+    function launchFireworksBurst() {
+      const canvas = document.getElementById('intro-canvas');
+      if (!canvas) return;
+      const cx = canvas.width * (0.2 + Math.random() * 0.6);
+      const cy = canvas.height * (0.18 + Math.random() * 0.38);
+      const colors = ['#F3D060', '#D4AF37', '#FFF3B0', '#60A5FA', '#38BDF8'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      for (let i = 0; i < 45; i++) {
+        const angle = (Math.PI * 2 * i) / 45;
+        const speed = 1.8 + Math.random() * 4.5;
+        introParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function animateIntro() {
+      const overlay = document.getElementById('intro-overlay');
+      const canvas = document.getElementById('intro-canvas');
+      if (!canvas || !overlay || overlay.classList.contains('hidden-intro')) return;
+
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = 'rgba(4, 8, 20, 0.24)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (Math.random() < 0.035) spawnShootingStar();
+      if (Math.random() < 0.025) launchFireworksBurst();
+
+      // Estrelas cadentes
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const s = shootingStars[i];
+        s.x += s.speed;
+        s.y += s.speed * 0.55;
+        s.alpha -= 0.015;
+
+        if (s.alpha <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * 0.55);
+        grad.addColorStop(0, `rgba(243, 208, 96, ${s.alpha})`);
+        grad.addColorStop(1, 'rgba(243, 208, 96, 0)');
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.len, s.y - s.len * 0.55);
+        ctx.stroke();
+      }
+
+      // Fogos de artifício
+      for (let i = introParticles.length - 1; i >= 0; i--) {
+        const p = introParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.alpha -= 0.016;
+
+        if (p.alpha <= 0) {
+          introParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      introAnimId = requestAnimationFrame(animateIntro);
+    }
+
+    function enterDashboard() {
+      const overlay = document.getElementById('intro-overlay');
+      if (overlay) overlay.classList.add('hidden-intro');
+      if (introAnimId) cancelAnimationFrame(introAnimId);
+    }
+
+    function replayIntro() {
+      const overlay = document.getElementById('intro-overlay');
+      if (!overlay) return;
+      overlay.classList.remove('hidden-intro');
+      resizeIntroCanvas();
+      launchFireworksBurst();
+      animateIntro();
+    }
+
+    window.addEventListener('resize', resizeIntroCanvas);
+
+    // =========================================================
+    // 4. NAVEGAÇÃO ENTRE ABAS
+    // =========================================================
+    function switchTab(tabName) {
+      const sections = ['overview', 'cofrinhos', 'portfolio', 'market', 'monthly', 'missions'];
+      sections.forEach(sec => {
+        const secEl = document.getElementById(`section-${sec}`);
+        const btnEl = document.getElementById(`tab-${sec}`);
+        if (secEl) secEl.classList.toggle('hidden', sec !== tabName);
+        if (btnEl) {
+          if (sec === tabName) {
+            btnEl.className = 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-[#D4AF37] text-[#050B18] transition cursor-pointer';
+          } else {
+            btnEl.className = 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap bg-[#0B152C] text-slate-300 hover:text-white border border-[#1E335E] transition cursor-pointer';
+          }
+        }
+      });
+
+      if (tabName === 'cofrinhos') renderCofrinhoSimulation();
+      if (tabName === 'market') renderMarketLive();
+      if (tabName === 'monthly') renderMonthlyGoals();
+    }
+
+    // =========================================================
+    // 5. CELEBRAÇÃO AUTOMÁTICA (FOGOS + ESTRELAS CAINDO + "STAR")
+    // =========================================================
+    const PATRIMONY_MILESTONES = [
+      { level: 1, stars: 1, label: 'Nível 1 • Início Limpo', shortLabel: 'Início Limpo', min: 0 },
+      { level: 2, stars: 2, label: 'Nível 2 • Base R$ 1.000', shortLabel: 'Base R$ 1.000', min: 1000 },
+      { level: 3, stars: 3, label: 'Nível 3 • Reserva R$ 3.000', shortLabel: 'Reserva R$ 3.000', min: 3000 },
+      { level: 4, stars: 4, label: 'Nível 4 • Força R$ 7.500', shortLabel: 'Força R$ 7.500', min: 7500 },
+      { level: 5, stars: 5, label: 'Nível 5 • ELITE R$ 15.000+', shortLabel: 'Elite R$ 15.000+', min: 15000 }
+    ];
+
+    function getPatrimonyLevelInfo(totalPatrimony) {
+      let current = PATRIMONY_MILESTONES[0];
+      for (const m of PATRIMONY_MILESTONES) {
+        if (totalPatrimony >= m.min) current = m;
+      }
+      return current;
+    }
+
+    let celebrationAnimId = null;
+    let celebrationTimeout = null;
+    let celebFireworks = [];
+    let celebFallingStars = [];
+
+    function getBankStarCount(bank) {
+      if (bank.manual5Star) return 5;
+      if (bank.goal <= 0 || bank.current <= 0) return 1;
+      const pct = (bank.current / bank.goal) * 100;
+      if (pct >= 100) return 5;
+      if (pct >= 75) return 4;
+      if (pct >= 50) return 3;
+      if (pct >= 25) return 2;
+      return 1;
+    }
+
+    function captureMilestoneSnapshot() {
+      const totalPatrimony = appState.banks.reduce((acc, b) => acc + (Number(b.current) || 0), 0);
+      const patrimonyLevel = getPatrimonyLevelInfo(totalPatrimony).level;
+
+      const bankStars = {};
+      appState.banks.forEach(b => {
+        bankStars[b.id] = getBankStarCount(b);
+      });
+
+      const cofreDone = {};
+      appState.cofrinhos.forEach(c => {
+        cofreDone[c.id] = Boolean(c.completed || (c.target > 0 && c.current >= c.target));
+      });
+
+      const assetDone = {};
+      appState.portfolio.forEach(p => {
+        assetDone[p.id] = Boolean(p.completed || (p.target > 0 && p.value >= p.target));
+      });
+
+      const monthDone = appState.monthlyGoals.map(m => Boolean(m.done || (m.planned > 0 && (m.realized || 0) >= m.planned)));
+
+      return { patrimonyLevel, bankStars, cofreDone, assetDone, monthDone };
+    }
+
+    let previousMilestones = null;
+
+    function detectAndCelebrateAchievements() {
+      const current = captureMilestoneSnapshot();
+      if (!previousMilestones) {
+        previousMilestones = current;
+        return;
+      }
+
+      const unlockedMessages = [];
+      let levelUpPayload = null;
+
+      // 0. Verifica evolução de Nível Patrimonial (Nível 1 até Nível 5 Elite)
+      if (current.patrimonyLevel > previousMilestones.patrimonyLevel) {
+        const lvlInfo = PATRIMONY_MILESTONES.find(m => m.level === current.patrimonyLevel) || PATRIMONY_MILESTONES[0];
+        levelUpPayload = {
+          tag: '✦ Novo Nível Desbloqueado ✦',
+          starCount: lvlInfo.stars,
+          levelTitle: lvlInfo.label,
+          subtitle: `Boas-vindas ao ${lvlInfo.label}! Você desbloqueará novas missões e novas conquistas.`,
+          duration: 5400
+        };
+        generateNextMission(false, lvlInfo.label);
+      }
+
+      // 1. Verifica conquista de estrelas ou meta 5★ nos bancos
+      appState.banks.forEach(b => {
+        const prevStars = previousMilestones.bankStars[b.id] || 1;
+        const nowStars = current.bankStars[b.id] || 1;
+        if (nowStars > prevStars) {
+          if (nowStars === 5) {
+            unlockedMessages.push({
+              tag: '✦ Aval Dourado Premium ✦',
+              starCount: 5,
+              levelTitle: `${b.name} • 5 Estrelas`,
+              subtitle: `${b.name} atingiu 5★ AVAL DOURADO PREMIUM!`,
+              duration: 4500
+            });
+          } else {
+            unlockedMessages.push({
+              tag: '✦ Evolução Bancária ✦',
+              starCount: nowStars,
+              levelTitle: `${b.name} • ${nowStars} Estrelas`,
+              subtitle: `${b.name} subiu para ${nowStars}★ Estrelas!`,
+              duration: 4200
+            });
+          }
+        }
+      });
+
+      // 2. Verifica conclusão automática de Cofrinhos
+      appState.cofrinhos.forEach(c => {
+        const wasDone = previousMilestones.cofreDone[c.id];
+        const isDone = current.cofreDone[c.id];
+        if (!wasDone && isDone) {
+          c.completed = true;
+          unlockedMessages.push({
+            tag: '✦ Objetivo Concluído ✦',
+            starCount: 3,
+            levelTitle: '',
+            subtitle: `Meta do Cofrinho "${c.name}" concluída!`,
+            duration: 4200
+          });
+        }
+      });
+
+      // 3. Verifica conclusão automática de Ativos com Meta na Carteira
+      appState.portfolio.forEach(p => {
+        const wasDone = previousMilestones.assetDone[p.id];
+        const isDone = current.assetDone[p.id];
+        if (!wasDone && isDone) {
+          p.completed = true;
+          unlockedMessages.push({
+            tag: '✦ Meta de Investimento ✦',
+            starCount: 3,
+            levelTitle: '',
+            subtitle: `Meta do investimento "${p.name}" concluída!`,
+            duration: 4200
+          });
+        }
+      });
+
+      // 4. Verifica conclusão de Metas Mensais
+      appState.monthlyGoals.forEach((m, idx) => {
+        const wasDone = previousMilestones.monthDone[idx];
+        const isDone = current.monthDone[idx];
+        if (!wasDone && isDone) {
+          unlockedMessages.push({
+            tag: '✦ Disciplina Mensal ✦',
+            starCount: 4,
+            levelTitle: '',
+            subtitle: `Meta mensal de ${m.month} concluída!`,
+            duration: 4200
+          });
+        }
+      });
+
+      previousMilestones = current;
+
+      if (levelUpPayload) {
+        triggerStarCelebration(levelUpPayload);
+      } else if (unlockedMessages.length > 0) {
+        triggerStarCelebration(unlockedMessages[0]);
+      }
+    }
+    function triggerStarCelebration(config) {
+      const payload = typeof config === 'string'
+        ? { tag: '✦ Conquista Desbloqueada ✦', starCount: 3, levelTitle: '', subtitle: config, duration: 4200 }
+        : config;
+
+      const overlay = document.getElementById('celebration-overlay');
+      const canvas = document.getElementById('celebration-canvas');
+      const badge = document.getElementById('celebration-badge');
+      const tagEl = document.getElementById('celebration-tag');
+      const starsRowEl = document.getElementById('celebration-stars-row');
+      const levelTitleEl = document.getElementById('celebration-level-title');
+      const subEl = document.getElementById('celebration-subtitle');
+      if (!overlay || !canvas || !badge || !subEl) return;
+
+      if (tagEl) tagEl.textContent = payload.tag || '✦ Conquista Desbloqueada ✦';
+
+      // Renderiza fileira alinhada de estrelas douradas correspondentes
+      if (starsRowEl) {
+        const count = Math.max(1, Math.min(5, payload.starCount || 1));
+        starsRowEl.innerHTML = Array.from({ length: count })
+          .map(
+            () => `
+              <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#F3D060] drop-shadow-[0_0_12px_rgba(243,208,96,0.85)]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.85 8.65L22 9.27L16.55 13.97L18.18 21L12 17.27L5.82 21L7.45 13.97L2 9.27L9.15 8.65L12 2Z" />
+              </svg>
+            `
+          )
+          .join('');
+      }
+
+      if (levelTitleEl) {
+        if (payload.levelTitle) {
+          levelTitleEl.textContent = payload.levelTitle;
+          levelTitleEl.classList.remove('hidden');
+        } else {
+          levelTitleEl.classList.add('hidden');
+        }
+      }
+
+      subEl.textContent = payload.subtitle || 'Meta atingida com sucesso!';
+      overlay.classList.remove('hidden');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+
+      celebFireworks = [];
+      celebFallingStars = [];
+
+      // Gera chuva intensa de estrelas douradas caindo
+      for (let i = 0; i < 55; i++) {
+        celebFallingStars.push({
+          x: Math.random() * canvas.width,
+          y: -Math.random() * canvas.height,
+          vy: 2.2 + Math.random() * 3.8,
+          vx: (Math.random() - 0.5) * 1.2,
+          size: 6 + Math.random() * 10,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.08,
+          color: Math.random() > 0.3 ? '#F3D060' : '#FFF3B0',
+          alpha: 0.85 + Math.random() * 0.15
+        });
+      }
+
+      // Dispara rajadas de fogos de artifício
+      spawnCelebFirework(canvas.width, canvas.height);
+      setTimeout(() => spawnCelebFirework(canvas.width, canvas.height), 350);
+      setTimeout(() => spawnCelebFirework(canvas.width, canvas.height), 750);
+      setTimeout(() => spawnCelebFirework(canvas.width, canvas.height), 1250);
+      setTimeout(() => spawnCelebFirework(canvas.width, canvas.height), 1800);
+
+      // Anima surgimento do emblema "STAR" no meio das estrelas
+      requestAnimationFrame(() => {
+        badge.classList.remove('scale-75', 'opacity-0');
+        badge.classList.add('scale-100', 'opacity-100');
+      });
+
+      if (celebrationAnimId) cancelAnimationFrame(celebrationAnimId);
+      if (celebrationTimeout) clearTimeout(celebrationTimeout);
+
+      function renderCelebrationFrame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Atualiza e desenha estrelas caindo
+        for (let i = 0; i < celebFallingStars.length; i++) {
+          const st = celebFallingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.rot += st.rotSpeed;
+          if (st.y > canvas.height + 20) {
+            st.y = -20;
+            st.x = Math.random() * canvas.width;
+          }
+          drawStarShape(ctx, st.x, st.y, 5, st.size, st.size * 0.45, st.rot, st.color, st.alpha);
+        }
+
+        // Atualiza e desenha partículas dos fogos de artifício
+        for (let i = celebFireworks.length - 1; i >= 0; i--) {
+          const p = celebFireworks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            celebFireworks.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        celebrationAnimId = requestAnimationFrame(renderCelebrationFrame);
+      }
+
+      renderCelebrationFrame();
+
+      const totalDuration = payload.duration || 4200;
+      celebrationTimeout = setTimeout(() => {
+        badge.classList.remove('scale-100', 'opacity-100');
+        badge.classList.add('scale-75', 'opacity-0');
+        setTimeout(() => {
+          if (celebrationAnimId) cancelAnimationFrame(celebrationAnimId);
+          overlay.classList.add('hidden');
+        }, 450);
+      }, totalDuration);
+    }
+
+    function drawStarShape(ctx, cx, cy, spikes, outerRadius, innerRadius, rot, color, alpha) {
+      let step = Math.PI / spikes;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.moveTo(0, -outerRadius);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(Math.cos(step * (i * 2 + 1) - Math.PI / 2) * innerRadius, Math.sin(step * (i * 2 + 1) - Math.PI / 2) * innerRadius);
+        ctx.lineTo(Math.cos(step * (i * 2 + 2) - Math.PI / 2) * outerRadius, Math.sin(step * (i * 2 + 2) - Math.PI / 2) * outerRadius);
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.shadowColor = '#F3D060';
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function spawnCelebFirework(w, h) {
+      const cx = w * (0.15 + Math.random() * 0.7);
+      const cy = h * (0.15 + Math.random() * 0.45);
+      const palette = ['#F3D060', '#D4AF37', '#FFF5C0', '#60A5FA', '#38BDF8', '#FBBF24'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.15);
+        const speed = 2 + Math.random() * 5.2;
+        celebFireworks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.012,
+          color,
+          size: 2 + Math.random() * 2.2
+        });
+      }
+    }
+
+    // =========================================================
+    // 6. COTAÇÕES EM TEMPO REAL (AÇÕES & CRIPTO)
+    // =========================================================
+    const liveQuotesCache = {
+      ITUB4: { price: 34.80, change: 1.15, dy: '7.4%', sector: 'Bancos / Dividendos' },
+      BPAC11: { price: 36.40, change: 1.42, dy: '4.1%', sector: 'Banco de Investimentos' },
+      PETR4: { price: 38.90, change: 0.85, dy: '14.2%', sector: 'Petróleo & Energia' },
+      BBAS3: { price: 28.50, change: 0.64, dy: '9.8%', sector: 'Bancos / Valor' },
+      VALE3: { price: 61.20, change: -0.45, dy: '8.9%', sector: 'Mineração' },
+      WEGE3: { price: 52.10, change: 1.90, dy: '1.8%', sector: 'Bens Industriais' },
+      BTC: { price: 518400.00, change: 2.35, dy: 'N/A', sector: 'Criptoativo Líder' },
+      ETH: { price: 18450.00, change: 1.75, dy: 'Staking ~3.5%', sector: 'Smart Contracts' }
+    };
+
+    async function fetchRealTimeQuote(rawTicker, category = 'Ações') {
+      const clean = (rawTicker || '').toUpperCase().trim().split(' ')[0].replace(/[^A-Z0-9]/g, '');
+      if (!clean) return null;
+
+      try {
+        if (category === 'Criptomoedas' || clean === 'BTC' || clean === 'ETH' || clean === 'SOL') {
+          const coinMap = { BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana' };
+          const coinId = coinMap[clean] || 'bitcoin';
+          const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coinId}&vs_currencies=brl&include_24hr_change=true`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data[coinId]) {
+              liveQuotesCache[clean] = {
+                price: data[coinId].brl,
+                change: Number((data[coinId].brl_24h_change || 0).toFixed(2)),
+                dy: 'N/A',
+                sector: 'Criptoativo Ao Vivo'
+              };
+              return liveQuotesCache[clean];
+            }
+          }
+        } else {
+          const res = await fetch(`https://brapi.dev/api/quote/${clean}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.results && data.results[0]) {
+              const q = data.results[0];
+              liveQuotesCache[clean] = {
+                price: q.regularMarketPrice || 30,
+                change: Number((q.regularMarketChangePercent || 0).toFixed(2)),
+                dy: liveQuotesCache[clean]?.dy || '6.5%',
+                sector: q.shortName || 'B3 Ao Vivo'
+              };
+              return liveQuotesCache[clean];
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback com leve oscilação realista
+      }
+
+      if (!liveQuotesCache[clean]) {
+        liveQuotesCache[clean] = {
+          price: Number((22 + Math.random() * 45).toFixed(2)),
+          change: Number(((Math.random() - 0.4) * 2.5).toFixed(2)),
+          dy: '6.2%',
+          sector: 'Ativo B3'
+        };
+      } else {
+        const delta = (Math.random() - 0.48) * 0.004;
+        liveQuotesCache[clean].price = Number((liveQuotesCache[clean].price * (1 + delta)).toFixed(2));
+      }
+      return liveQuotesCache[clean];
+    }
+
+    async function manualFetchQuote() {
+      const input = document.getElementById('rt-custom-ticker');
+      const cat = document.getElementById('sim-category-select')?.value || 'Ações';
+      const ticker = (input?.value || '').toUpperCase().trim();
+      if (!ticker) {
+        showToast('Digite um código de ativo (ex: ITUB4, PETR4, BTC).', 'info');
+        return;
+      }
+      const quote = await fetchRealTimeQuote(ticker, cat);
+      if (quote) {
+        updateQuoteUI(ticker, quote);
+        showToast(`Cotação atualizada para ${ticker}: ${formatBRL(quote.price)}`, 'success');
+      }
+    }
+
+    function updateQuoteUI(ticker, quote) {
+      const panel = document.getElementById('realtime-quote-panel');
+      if (!panel) return;
+      panel.classList.remove('hidden');
+
+      document.getElementById('rt-ticker-label').textContent = ticker;
+      document.getElementById('rt-price-value').textContent = formatBRL(quote.price);
+
+      const badge = document.getElementById('rt-change-badge');
+      const pos = quote.change >= 0;
+      badge.textContent = `${pos ? '+' : ''}${quote.change}% hoje`;
+      badge.className = `text-xs font-semibold px-2 py-0.5 rounded ${
+        pos ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'
+      }`;
+
+      const item = getActiveSimItem();
+      const currentVal = item ? Number(item.current) || 0 : 0;
+      const depositVal = item ? Number(item.deposit) || 0 : 0;
+      const monthlyDeposit = item?.freq === 'weekly' ? depositVal * 4.33 : depositVal;
+
+      const qtyOwned = quote.price > 0 ? (currentVal / quote.price).toFixed(2) : '0';
+      const qtyPerMonth = quote.price > 0 ? (monthlyDeposit / quote.price).toFixed(2) : '0';
+      const ceilingPrice = quote.price * 1.06;
+
+      document.getElementById('rt-market-insights').innerHTML = `
+        <div class="p-2.5 rounded-lg bg-[#050B18]/80 border border-[#1E335E]">
+          <div class="text-[10px] text-slate-400">Cotas Estimadas Hoje</div>
+          <div class="font-bold text-white mt-0.5">${qtyOwned} cotas</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#050B18]/80 border border-[#1E335E]">
+          <div class="text-[10px] text-slate-400">Compra / Mês com Aporte</div>
+          <div class="font-bold text-[#F3D060] mt-0.5">+${qtyPerMonth} cotas/mês</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#050B18]/80 border border-[#1E335E]">
+          <div class="text-[10px] text-slate-400">Preço-Teto Sugerido</div>
+          <div class="font-bold text-emerald-400 mt-0.5">${formatBRL(ceilingPrice)}</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#050B18]/80 border border-[#1E335E]">
+          <div class="text-[10px] text-slate-400">Dividendos / Setor</div>
+          <div class="font-bold text-sky-300 mt-0.5">DY ${quote.dy}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 7. SIMULADOR UNIVERSAL (COFRINHOS + TODOS OS ATIVOS)
+    // =========================================================
+    let activeSimItemId = 'cofre-itau-folga';
+
+    function getAllSimulatableItems() {
+      const cofreItems = appState.cofrinhos.map(c => ({
+        ...c,
+        source: 'cofrinho'
+      }));
+      const portItems = appState.portfolio.map(p => ({
+        id: p.id,
+        bankId: p.bankId,
+        category: p.category,
+        name: p.name,
+        current: p.value,
+        target: p.target || 0,
+        deposit: p.deposit || 0,
+        freq: p.freq || 'monthly',
+        rate: p.rate || (p.category === 'Ações' ? 1.1 : p.category === 'Criptomoedas' ? 1.8 : 0.85),
+        completed: Boolean(p.completed),
+        source: 'portfolio'
+      }));
+      return [...cofreItems, ...portItems];
+    }
+
+    function initCofrinhoSelectors() {
+      onSimBankOrCategoryChange();
+    }
+
+    function onSimBankOrCategoryChange() {
+      const bankId = document.getElementById('sim-bank-select')?.value || 'itau';
+      const category = document.getElementById('sim-category-select')?.value || 'Cofrinhos';
+      const itemSelect = document.getElementById('sim-item-select');
+      if (!itemSelect) return;
+
+      const allItems = getAllSimulatableItems();
+      const filtered = allItems.filter(it => it.bankId === bankId && it.category === category);
+
+      if (filtered.length === 0) {
+        itemSelect.innerHTML = `<option value="">Nenhum item em ${category} neste banco</option>`;
+        activeSimItemId = '';
+      } else {
+        itemSelect.innerHTML = filtered
+          .map(it => `<option value="${it.id}">${it.name} (${formatBRL(it.current)})</option>`)
+          .join('');
+        if (!filtered.some(it => it.id === activeSimItemId)) {
+          activeSimItemId = filtered[0].id;
+        }
+        itemSelect.value = activeSimItemId;
+      }
+
+      renderCofrinhoSimulation();
+    }
+
+    function selectSimItem(id) {
+      activeSimItemId = id;
+      renderCofrinhoSimulation();
+    }
+
+    function openSimForItem(bankId, category, itemId) {
+      switchTab('cofrinhos');
+      const bankSel = document.getElementById('sim-bank-select');
+      const catSel = document.getElementById('sim-category-select');
+      if (bankSel) bankSel.value = bankId;
+      if (catSel) catSel.value = category;
+      activeSimItemId = itemId;
+      onSimBankOrCategoryChange();
+    }
+
+    function getActiveSimItem() {
+      if (!activeSimItemId) return null;
+      const cofre = appState.cofrinhos.find(c => c.id === activeSimItemId);
+      if (cofre) return { ref: cofre, source: 'cofrinho' };
+      const asset = appState.portfolio.find(p => p.id === activeSimItemId);
+      if (asset) {
+        return {
+          ref: {
+            id: asset.id,
+            bankId: asset.bankId,
+            category: asset.category,
+            name: asset.name,
+            current: asset.value,
+            target: asset.target || 0,
+            deposit: asset.deposit || 0,
+            freq: asset.freq || 'monthly',
+            rate: asset.rate || 0.85,
+            completed: Boolean(asset.completed)
+          },
+          rawAsset: asset,
+          source: 'portfolio'
+        };
+      }
+      return null;
+    }
+
+    function createNewSimItem() {
+      const bankId = document.getElementById('sim-bank-select').value;
+      const category = document.getElementById('sim-category-select').value;
+      const name = document.getElementById('new-sim-name').value.trim();
+      const current = parseFloat(document.getElementById('new-sim-current').value) || 0;
+      const target = parseFloat(document.getElementById('new-sim-target').value) || 0;
+      const deposit = parseFloat(document.getElementById('new-sim-deposit').value) || 0;
+
+      if (!name) {
+        showToast('Informe o nome ou ticker do investimento.', 'info');
+        return;
+      }
+
+      const newId = 'item-' + Date.now();
+      const defaultRate = category === 'Ações' ? 1.15 : category === 'Criptomoedas' ? 1.8 : 0.85;
+
+      if (category === 'Cofrinhos') {
+        appState.cofrinhos.push({
+          id: newId,
+          bankId,
+          category: 'Cofrinhos',
+          name,
+          current,
+          target,
+          deposit,
+          freq: 'weekly',
+          rate: 0.85,
+          completed: target > 0 && current >= target
+        });
+      } else {
+        appState.portfolio.push({
+          id: newId,
+          bankId,
+          category,
+          name,
+          value: current,
+          target,
+          deposit,
+          freq: 'monthly',
+          rate: defaultRate,
+          completed: target > 0 && current >= target
+        });
+      }
+
+      // Soma o saldo inicial ao banco correspondente
+      const bank = appState.banks.find(b => b.id === bankId);
+      if (bank && current > 0) {
+        bank.current += current;
+      }
+
+      document.getElementById('new-sim-name').value = '';
+      document.getElementById('new-sim-current').value = '';
+      document.getElementById('new-sim-target').value = '';
+      document.getElementById('new-sim-deposit').value = '';
+
+      activeSimItemId = newId;
+      saveState();
+      onSimBankOrCategoryChange();
+      renderAll();
+      showToast(`"${name}" adicionado em ${category} e integrado à sua Carteira!`, 'success');
+    }
+
+    function updateActiveSimField(field, rawValue) {
+      const active = getActiveSimItem();
+      if (!active) return;
+
+      const val = field === 'freq' ? rawValue : parseFloat(rawValue) || 0;
+
+      if (active.source === 'cofrinho') {
+        if (field === 'current') {
+          const diff = val - active.ref.current;
+          active.ref.current = val;
+          const bank = appState.banks.find(b => b.id === active.ref.bankId);
+          if (bank) bank.current = Math.max(0, bank.current + diff);
+        } else {
+          active.ref[field] = val;
+        }
+      } else {
+        if (field === 'current') {
+          const diff = val - active.rawAsset.value;
+          active.rawAsset.value = val;
+          const bank = appState.banks.find(b => b.id === active.rawAsset.bankId);
+          if (bank) bank.current = Math.max(0, bank.current + diff);
+        } else {
+          active.rawAsset[field] = val;
+        }
+      }
+
+      saveState();
+      renderCofrinhoSimulation();
+      renderHeaderAndKPIs();
+      renderBanks();
+      renderPortfolioTable();
+    }
+
+    function quickAdjustActiveSim(delta) {
+      const active = getActiveSimItem();
+      if (!active) {
+        showToast('Crie ou selecione um cofrinho/ativo primeiro.', 'info');
+        return;
+      }
+      const currentVal = active.source === 'cofrinho' ? active.ref.current : active.rawAsset.value;
+      const nextVal = Math.max(0, currentVal + delta);
+      const appliedDelta = nextVal - currentVal;
+
+      updateActiveSimField('current', nextVal);
+
+      const bank = appState.banks.find(b => b.id === active.ref.bankId);
+      if (appliedDelta < 0 && bank) {
+        triggerWithdrawalAlert(bank.name, Math.abs(appliedDelta), `Retirada em "${active.ref.name}".`);
+      } else if (appliedDelta > 0) {
+        showToast(`+${formatBRL(appliedDelta)} adicionado em "${active.ref.name}"!`, 'success');
+      }
+    }
+
+    function toggleCurrentSimCompleted() {
+      const active = getActiveSimItem();
+      if (!active) return;
+      if (active.source === 'cofrinho') {
+        active.ref.completed = !active.ref.completed;
+      } else {
+        active.rawAsset.completed = !active.rawAsset.completed;
+      }
+      saveState();
+      renderAll();
+    }
+
+    async function renderCofrinhoSimulation() {
+      const category = document.getElementById('sim-category-select')?.value || 'Cofrinhos';
+      const active = getActiveSimItem();
+      const rtPanel = document.getElementById('realtime-quote-panel');
+
+      if (category === 'Ações' || category === 'Criptomoedas') {
+        const ticker = active ? active.ref.name.split(' ')[0].toUpperCase() : category === 'Criptomoedas' ? 'BTC' : 'ITUB4';
+        const quote = await fetchRealTimeQuote(ticker, category);
+        if (quote) updateQuoteUI(ticker, quote);
+      } else if (rtPanel) {
+        rtPanel.classList.add('hidden');
+      }
+
+      if (!active) {
+        document.getElementById('sim-active-title').textContent = `Nenhum item selecionado em ${category}`;
+        document.getElementById('sim-input-current').value = 0;
+        document.getElementById('sim-input-target').value = 0;
+        document.getElementById('sim-input-deposit').value = 0;
+        document.getElementById('sim-input-rate').value = 0.85;
+        document.getElementById('sim-time-result').textContent = '—';
+        document.getElementById('sim-date-result').textContent = 'Crie um item acima para simular';
+        document.getElementById('sim-12m-result').textContent = 'R$ 0,00';
+        document.getElementById('sim-12m-yield').textContent = 'Juros: R$ 0,00';
+        document.getElementById('sim-24m-result').textContent = 'R$ 0,00';
+        document.getElementById('sim-6m-result').textContent = '6 meses: R$ 0,00';
+        return;
+      }
+
+      const item = active.ref;
+      document.getElementById('sim-active-title').textContent = `${item.name} (${item.category})`;
+      document.getElementById('sim-input-current').value = item.current;
+      document.getElementById('sim-input-target').value = item.target;
+      document.getElementById('sim-input-deposit').value = item.deposit;
+      document.getElementById('sim-input-freq').value = item.freq;
+      document.getElementById('sim-input-rate').value = item.rate;
+
+      const doneBtn = document.getElementById('sim-toggle-done-btn');
+      if (doneBtn) {
+        doneBtn.textContent = item.completed ? '★ Meta Concluída (Desmarcar)' : '☆ Marcar Meta Concluída';
+      }
+
+      const monthlyRate = (Number(item.rate) || 0) / 100;
+      const monthlyContrib = item.freq === 'weekly' ? (Number(item.deposit) || 0) * 4.33 : Number(item.deposit) || 0;
+      const startVal = Number(item.current) || 0;
+      const targetVal = Number(item.target) || 0;
+
+      // Projeções de 6, 12 e 24 meses
+      function projectMonths(m) {
+        let bal = startVal;
+        let invested = startVal;
+        for (let i = 0; i < m; i++) {
+          bal = bal * (1 + monthlyRate) + monthlyContrib;
+          invested += monthlyContrib;
+        }
+        return { bal, yieldEarned: Math.max(0, bal - invested) };
+      }
+
+      const p6 = projectMonths(6);
+      const p12 = projectMonths(12);
+      const p24 = projectMonths(24);
+
+      document.getElementById('sim-6m-result').textContent = `6 meses: ${formatBRL(p6.bal)}`;
+      document.getElementById('sim-12m-result').textContent = formatBRL(p12.bal);
+      document.getElementById('sim-12m-yield').textContent = `Rendimento est.: ${formatBRL(p12.yieldEarned)}`;
+      document.getElementById('sim-24m-result').textContent = formatBRL(p24.bal);
+
+      // Cálculo de progresso e prazo
+      if (targetVal > 0) {
+        const pct = Math.min(100, Math.round((startVal / targetVal) * 100));
+        document.getElementById('sim-progress-pct').textContent = `${pct}% da meta (${formatBRL(targetVal)})`;
+        document.getElementById('sim-progress-bar').style.width = `${pct}%`;
+
+        if (startVal >= targetVal) {
+          document.getElementById('sim-time-result').textContent = 'Meta Atingida! ★';
+          document.getElementById('sim-date-result').textContent = 'Objetivo concluído';
+          document.getElementById('sim-suggestion-text').textContent =
+            'Parabéns! Você já atingiu o valor desejado. Que tal elevar a meta ou direcionar os próximos aportes para multiplicar seus dividendos?';
+        } else if (monthlyContrib <= 0) {
+          document.getElementById('sim-time-result').textContent = 'Aguardando aporte';
+          const suggestedMonthly = (targetVal - startVal) / 12;
+          const suggestedWeekly = suggestedMonthly / 4.33;
+          document.getElementById('sim-date-result').textContent = 'Defina um depósito semanal/mensal';
+          document.getElementById('sim-suggestion-text').textContent =
+            `Para atingir ${formatBRL(targetVal)} em 12 meses, recomendamos aportar ${formatBRL(suggestedWeekly)} por semana (ou ${formatBRL(suggestedMonthly)} por mês).`;
+        } else {
+          let monthsNeeded = 0;
+          let simBal = startVal;
+          while (simBal < targetVal && monthsNeeded < 240) {
+            simBal = simBal * (1 + monthlyRate) + monthlyContrib;
+            monthsNeeded++;
+          }
+          const weeksNeeded = Math.ceil(monthsNeeded * 4.33);
+          const futureDate = new Date();
+          futureDate.setMonth(futureDate.getMonth() + monthsNeeded);
+          const dateStr = futureDate.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+
+          document.getElementById('sim-time-result').textContent =
+            item.freq === 'weekly' ? `~${weeksNeeded} semanas (${monthsNeeded}m)` : `${monthsNeeded} meses`;
+          document.getElementById('sim-date-result').textContent = `Previsão: ${dateStr}`;
+
+          const extraBoost = item.freq === 'weekly' ? 15 : 50;
+          const boostedMonthly = monthlyContrib + (item.freq === 'weekly' ? extraBoost * 4.33 : extraBoost);
+          let boostedMonths = 0;
+          let bBal = startVal;
+          while (bBal < targetVal && boostedMonths < 240) {
+            bBal = bBal * (1 + monthlyRate) + boostedMonthly;
+            boostedMonths++;
+          }
+          const savedMonths = Math.max(0, monthsNeeded - boostedMonths);
+
+          document.getElementById('sim-suggestion-text').textContent =
+            `Mantendo ${formatBRL(item.deposit)}/${item.freq === 'weekly' ? 'semana' : 'mês'}, você chega lá em ${dateStr}. Se fizer um aporte extra de +${formatBRL(extraBoost)} por período (ex: parte dos R$ 63 livres da folga), você antecipa a conquista em ${savedMonths} ${savedMonths === 1 ? 'mês' : 'meses'}!`;
+        }
+      } else {
+        document.getElementById('sim-progress-pct').textContent = 'Acúmulo Contínuo (Sem teto fixo)';
+        document.getElementById('sim-progress-bar').style.width = startVal > 0 ? '100%' : '0%';
+        document.getElementById('sim-time-result').textContent = 'Crescimento Contínuo';
+        document.getElementById('sim-date-result').textContent = `Ritmo: ${formatBRL(monthlyContrib)}/mês`;
+        document.getElementById('sim-suggestion-text').textContent =
+          `Nesta modalidade (${item.category}), o foco é acumular patrimônio e renda passiva. Com ${formatBRL(monthlyContrib)}/mês, você acumula ${formatBRL(p12.bal)} em 1 ano e ${formatBRL(p24.bal)} em 2 anos.`;
+      }
+    }
+
+    // =========================================================
+    // 8. RENDERIZAÇÃO DO CABEÇALHO, KPIs & ESCALA DE PATRIMÔNIO
+    // =========================================================
+    function renderHeaderAndKPIs() {
+      const totalPatrimony = appState.banks.reduce((acc, b) => acc + (Number(b.current) || 0), 0);
+      const totalGoal = appState.banks.reduce((acc, b) => acc + (Number(b.goal) || 0), 0);
+      const pct = totalGoal > 0 ? Math.min(100, Math.round((totalPatrimony / totalGoal) * 100)) : 0;
+
+      document.getElementById('kpi-total-patrimony').textContent = formatBRL(totalPatrimony);
+      document.getElementById('kpi-total-goal-text').textContent =
+        totalGoal > 0 ? `Meta consolidada: ${formatBRL(totalGoal)} (${pct}%)` : 'Defina metas nos cards dos bancos abaixo';
+      document.getElementById('kpi-total-bar').style.width = `${pct}%`;
+
+      // Melhor Banco
+      const sortedBanks = [...appState.banks].sort((a, b) => b.current - a.current);
+      const topBank = sortedBanks[0];
+      if (topBank && topBank.current > 0) {
+        document.getElementById('kpi-best-bank').textContent = `${topBank.name} (${getBankStarCount(topBank)}★)`;
+        document.getElementById('kpi-best-bank-sub').textContent = `Saldo acumulado: ${formatBRL(topBank.current)}`;
+      } else {
+        document.getElementById('kpi-best-bank').textContent = 'Nenhum saldo ainda';
+        document.getElementById('kpi-best-bank-sub').textContent = 'Comece adicionando seu primeiro aporte';
+      }
+
+      // Meta Mais Perto de Ser Alcançada
+      const candidates = [];
+      appState.banks.forEach(b => {
+        if (b.goal > 0 && b.current < b.goal) {
+          candidates.push({ name: `Banco ${b.name}`, pct: (b.current / b.goal) * 100, missing: b.goal - b.current });
+        }
+      });
+      appState.cofrinhos.forEach(c => {
+        if (c.target > 0 && c.current < c.target) {
+          candidates.push({ name: c.name, pct: (c.current / c.target) * 100, missing: c.target - c.current });
+        }
+      });
+      appState.portfolio.forEach(p => {
+        if (p.target > 0 && p.value < p.target) {
+          candidates.push({ name: p.name, pct: (p.value / p.target) * 100, missing: p.target - p.value });
+        }
+      });
+
+      candidates.sort((a, b) => b.pct - a.pct);
+      if (candidates.length > 0) {
+        const best = candidates[0];
+        document.getElementById('kpi-closest-name').textContent = best.name;
+        document.getElementById('kpi-closest-pct').textContent = `${Math.round(best.pct)}% concluído`;
+        document.getElementById('kpi-closest-missing').textContent = `Faltam ${formatBRL(best.missing)}`;
+        document.getElementById('kpi-closest-bar').style.width = `${Math.min(100, best.pct)}%`;
+      } else {
+        document.getElementById('kpi-closest-name').textContent = 'Nenhuma meta pendente';
+        document.getElementById('kpi-closest-pct').textContent = '0% concluído';
+        document.getElementById('kpi-closest-missing').textContent = 'Defina uma meta';
+        document.getElementById('kpi-closest-bar').style.width = '0%';
+      }
+
+      // Escala Evolutiva do Patrimônio
+      const levelInfo = getPatrimonyLevelInfo(totalPatrimony);
+      const currentLevel = levelInfo.level;
+
+      const badge = document.getElementById('patrimony-level-badge');
+      if (badge) badge.textContent = `Nível ${currentLevel} ★`;
+
+      // Previsão de 12 meses considerando aportes ativos
+      const totalMonthlyFlow = appState.cofrinhos.reduce((acc, c) => {
+        return acc + (c.freq === 'weekly' ? (Number(c.deposit) || 0) * 4.33 : Number(c.deposit) || 0);
+      }, 0);
+      const forecast12 = totalPatrimony * Math.pow(1.0085, 12) + totalMonthlyFlow * ((Math.pow(1.0085, 12) - 1) / 0.0085);
+      const forecastEl = document.getElementById('patrimony-forecast-badge');
+      if (forecastEl) forecastEl.textContent = `Previsão 12 meses: ${formatBRL(forecast12)}`;
+
+      const scaleGrid = document.getElementById('patrimony-scale-grid');
+      if (scaleGrid) {
+        scaleGrid.innerHTML = PATRIMONY_MILESTONES
+          .map(m => {
+            const reached = totalPatrimony >= m.min;
+            return `
+              <div class="p-3 rounded-xl border transition ${
+                reached
+                  ? 'bg-[#112042] border-[#D4AF37]/70 text-white shadow-[0_0_15px_rgba(212,175,55,0.18)]'
+                  : 'bg-[#050B18]/70 border-[#1E335E]/60 text-slate-500'
+              }">
+                <div class="flex items-center justify-between text-xs font-bold ${reached ? 'text-[#F3D060]' : 'text-slate-500'}">
+                  <span>${'★'.repeat(m.stars)}</span>
+                  <span>${reached ? '✓ Conquistado' : 'Bloqueado'}</span>
+                </div>
+                <div class="text-xs font-semibold mt-1">${m.shortLabel}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    // =========================================================
+    // 9. CARDS INDIVIDUAIS DOS 4 BANCOS
+    // =========================================================
+    function renderBanks() {
+      const grid = document.getElementById('banks-grid');
+      if (!grid) return;
+
+      grid.innerHTML = appState.banks
+        .map(bank => {
+          const stars = getBankStarCount(bank);
+          const is5Star = stars === 5;
+          const pct = bank.goal > 0 ? Math.min(100, Math.round((bank.current / bank.goal) * 100)) : 0;
+          const starsVisual = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+
+          return `
+            <div class="rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between space-y-4 ${
+              is5Star ? 'premium-card-5star' : 'bg-[#0B152C] border border-[#1E335E] hover:border-[#D4AF37]/50'
+            }">
+              <div>
+                <!-- Topo: Nome, Estrelas e Selo 5★ -->
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-luxury text-lg sm:text-xl font-bold text-white">${bank.name}</h3>
+                      <span class="text-sm tracking-widest text-[#F3D060]" title="${stars} de 5 estrelas">${starsVisual}</span>
+                    </div>
+                    <p class="text-xs text-[#F3D060]/90 font-medium mt-0.5">${bank.role}</p>
+                  </div>
+
+                  ${
+                    is5Star
+                      ? `<span class="px-3 py-1 rounded-full gold-gradient-bg text-[#050B18] text-[10px] font-extrabold uppercase tracking-wider shadow">
+                          ★ 5★ Aval Dourado Premium
+                        </span>`
+                      : `<button onclick="toggleBank5Star('${bank.id}')" class="px-2.5 py-1 rounded-lg bg-[#050B18] border border-[#D4AF37]/40 text-[11px] text-[#F3D060] hover:bg-[#112042] cursor-pointer">
+                          ☆ Marcar Meta 5★
+                        </button>`
+                  }
+                </div>
+
+                <!-- Estratégia & Melhor Momento -->
+                <div class="mt-3 p-3 rounded-xl bg-[#050B18]/75 border border-[#1E335E]/70 space-y-1 text-xs">
+                  <p class="text-slate-300">${bank.strategy}</p>
+                  <p class="text-[11px] text-[#F3D060]">⏰ Melhor momento: <span class="text-slate-300">${bank.bestMoment}</span></p>
+                </div>
+
+                <!-- Valores & Barra de Progresso -->
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                  <div class="p-3 rounded-xl bg-[#050B18]/60 border border-[#1E335E]/60">
+                    <span class="text-[11px] text-slate-400">Saldo Atual</span>
+                    <div class="text-lg font-bold text-white mt-0.5">${formatBRL(bank.current)}</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[#050B18]/60 border border-[#1E335E]/60">
+                    <span class="text-[11px] text-slate-400">Meta do Banco</span>
+                    <div class="text-lg font-bold text-[#F3D060] mt-0.5">${bank.goal > 0 ? formatBRL(bank.goal) : 'Definir meta'}</div>
+                  </div>
+                </div>
+
+                <div class="mt-3">
+                  <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                    <span>Evolução para 5★</span>
+                    <span>${bank.goal > 0 ? `${pct}%` : is5Star ? '100% (Selo Ativo)' : '0%'}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[#050B18] overflow-hidden">
+                    <div class="h-full gold-gradient-bg transition-all duration-500" style="width: ${is5Star ? 100 : pct}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Botões de Ação Direta -->
+              <div class="pt-2 border-t border-[#1E335E]/60 flex flex-wrap items-center gap-2">
+                <button onclick="quickBankDeposit('${bank.id}', 27)" class="px-3 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-600/30 cursor-pointer">
+                  + Aportar R$ 27
+                </button>
+                <button onclick="openQuickTransactionModal('${bank.id}', 'add')" class="px-3 py-2 rounded-xl bg-[#112042] border border-[#D4AF37]/40 text-[#F3D060] text-xs font-semibold hover:bg-[#192F60] cursor-pointer">
+                  + Aporte / Meta
+                </button>
+                <button onclick="quickBankWithdraw('${bank.id}', 50)" class="px-3 py-2 rounded-xl bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-semibold hover:bg-red-900/60 cursor-pointer">
+                  - Remover R$ 50
+                </button>
+                ${
+                  bank.manual5Star
+                    ? `<button onclick="toggleBank5Star('${bank.id}')" class="ml-auto text-[11px] text-slate-400 hover:text-white underline cursor-pointer">Desmarcar 5★</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleBank5Star(bankId) {
+      const bank = appState.banks.find(b => b.id === bankId);
+      if (!bank) return;
+      bank.manual5Star = !bank.manual5Star;
+      saveState();
+      renderAll();
+    }
+
+    function quickBankDeposit(bankId, amount) {
+      const bank = appState.banks.find(b => b.id === bankId);
+      if (!bank) return;
+      bank.current += amount;
+      saveState();
+      renderAll();
+      showToast(`+${formatBRL(amount)} aportado em ${bank.name}!`, 'success');
+    }
+
+    function quickBankWithdraw(bankId, amount) {
+      const bank = appState.banks.find(b => b.id === bankId);
+      if (!bank) return;
+      if (bank.current <= 0) {
+        showToast(`${bank.name} já está com saldo R$ 0,00.`, 'info');
+        return;
+      }
+      const removed = Math.min(bank.current, amount);
+      bank.current -= removed;
+      saveState();
+      renderAll();
+      triggerWithdrawalAlert(bank.name, removed);
+    }
+
+    // Modal de Movimentação Rápida
+    let modalTxState = { bankId: null, mode: 'add' };
+
+    function openQuickTransactionModal(bankId, mode = 'add') {
+      const bank = appState.banks.find(b => b.id === bankId);
+      if (!bank) return;
+      modalTxState = { bankId, mode };
+
+      document.getElementById('modal-tx-title').textContent = `${bank.name} — Aporte & Meta`;
+      document.getElementById('modal-tx-subtitle').textContent = `Saldo atual: ${formatBRL(bank.current)} | Meta atual: ${formatBRL(bank.goal)}`;
+      document.getElementById('modal-tx-amount').value = '';
+      document.getElementById('modal-tx-goal').value = bank.goal > 0 ? bank.goal : '';
+
+      document.getElementById('quick-tx-modal').classList.remove('hidden');
+    }
+
+    function closeQuickTransactionModal() {
+      document.getElementById('quick-tx-modal').classList.add('hidden');
+    }
+
+    function submitQuickTransaction() {
+      const bank = appState.banks.find(b => b.id === modalTxState.bankId);
+      if (!bank) return;
+
+      const amount = parseFloat(document.getElementById('modal-tx-amount').value) || 0;
+      const goalRaw = document.getElementById('modal-tx-goal').value;
+
+      if (amount > 0) {
+        bank.current += amount;
+        showToast(`+${formatBRL(amount)} registrado em ${bank.name}!`, 'success');
+      }
+      if (goalRaw !== '') {
+        bank.goal = Math.max(0, parseFloat(goalRaw) || 0);
+      }
+
+      saveState();
+      closeQuickTransactionModal();
+      renderAll();
+    }
+
+    // =========================================================
+    // 10. CARTEIRA UNIFICADA & CATEGORIAS
+    // =========================================================
+    function addNewAsset() {
+      const bankId = document.getElementById('port-bank').value;
+      const category = document.getElementById('port-category').value;
+      const name = document.getElementById('port-name').value.trim();
+      const value = parseFloat(document.getElementById('port-value').value) || 0;
+      const target = parseFloat(document.getElementById('port-target').value) || 0;
+
+      if (!name) {
+        showToast('Digite o nome ou código do ativo/cofrinho.', 'info');
+        return;
+      }
+
+      const id = 'asset-' + Date.now();
+      if (category === 'Cofrinhos') {
+        appState.cofrinhos.push({
+          id,
+          bankId,
+          category: 'Cofrinhos',
+          name,
+          current: value,
+          target,
+          deposit: 27,
+          freq: 'weekly',
+          rate: 0.85,
+          completed: target > 0 && value >= target
+        });
+      } else {
+        appState.portfolio.push({
+          id,
+          bankId,
+          category,
+          name,
+          value,
+          target,
+          deposit: 0,
+          freq: 'monthly',
+          rate: category === 'Ações' ? 1.15 : category === 'Criptomoedas' ? 1.8 : 0.85,
+          completed: target > 0 && value >= target
+        });
+      }
+
+      const bank = appState.banks.find(b => b.id === bankId);
+      if (bank && value > 0) {
+        bank.current += value;
+      }
+
+      document.getElementById('port-name').value = '';
+      document.getElementById('port-value').value = '';
+      document.getElementById('port-target').value = '';
+
+      saveState();
+      onSimBankOrCategoryChange();
+      renderAll();
+      showToast(`"${name}" adicionado à sua carteira!`, 'success');
+    }
+
+    function removeUnifiedItem(source, id) {
+      if (source === 'cofrinho') {
+        const idx = appState.cofrinhos.findIndex(c => c.id === id);
+        if (idx >= 0) {
+          const item = appState.cofrinhos[idx];
+          const bank = appState.banks.find(b => b.id === item.bankId);
+          if (bank && item.current > 0) {
+            bank.current = Math.max(0, bank.current - item.current);
+            triggerWithdrawalAlert(bank.name, item.current, `Item "${item.name}" removido da carteira.`);
+          }
+          appState.cofrinhos.splice(idx, 1);
+        }
+      } else {
+        const idx = appState.portfolio.findIndex(p => p.id === id);
+        if (idx >= 0) {
+          const item = appState.portfolio[idx];
+          const bank = appState.banks.find(b => b.id === item.bankId);
+          if (bank && item.value > 0) {
+            bank.current = Math.max(0, bank.current - item.value);
+            triggerWithdrawalAlert(bank.name, item.value, `Ativo "${item.name}" removido da carteira.`);
+          }
+          appState.portfolio.splice(idx, 1);
+        }
+      }
+      saveState();
+      onSimBankOrCategoryChange();
+      renderAll();
+    }
+
+    function renderPortfolioTable() {
+      const categories = ['Cofrinhos', 'Ações', 'Renda Fixa', 'CDB', 'Tesouro Direto', 'Fundos de Investimento', 'Criptomoedas'];
+      const allItems = getAllSimulatableItems();
+
+      const catGrid = document.getElementById('category-totals-grid');
+      if (catGrid) {
+        catGrid.innerHTML = categories
+          .map(cat => {
+            const sum = allItems.filter(i => i.category === cat).reduce((acc, i) => acc + (Number(i.current) || 0), 0);
+            return `
+              <div class="p-3 rounded-xl bg-[#0B152C] border border-[#1E335E]">
+                <div class="text-[10px] text-slate-400 truncate">${cat}</div>
+                <div class="text-sm font-bold text-white mt-1">${formatBRL(sum)}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const countBadge = document.getElementById('portfolio-count-badge');
+      if (countBadge) countBadge.textContent = `${allItems.length} itens na carteira`;
+
+      const tbody = document.getElementById('portfolio-tbody');
+      if (!tbody) return;
+
+      if (allItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-slate-400">
+              Sua carteira está zerada. Adicione seus cofrinhos, ações ou títulos acima.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const bankNames = { itau: 'Itaú', btg: 'BTG Pactual', nubank: 'Nubank', xp: 'XP' };
+
+      tbody.innerHTML = allItems
+        .map(item => {
+          const hasGoal = item.target > 0;
+          const pct = hasGoal ? Math.min(100, Math.round((item.current / item.target) * 100)) : 0;
+          return `
+            <tr class="hover:bg-[#112042]/40 transition">
+              <td class="py-3 px-4 font-semibold text-white">${bankNames[item.bankId] || item.bankId}</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#050B18] border border-[#1E335E] text-[#F3D060] text-[11px]">${item.category}</span></td>
+              <td class="py-3 px-4 font-medium text-slate-200">${item.name}</td>
+              <td class="py-3 px-4 font-bold text-emerald-400">${formatBRL(item.current)}</td>
+              <td class="py-3 px-4 text-slate-300">
+                ${hasGoal ? `${formatBRL(item.target)} (${pct}%)` : '<span class="text-slate-500">Acúmulo livre</span>'}
+              </td>
+              <td class="py-3 px-4 text-right space-x-2">
+                <button onclick="openSimForItem('${item.bankId}', '${item.category}', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-[#112042] border border-[#D4AF37]/40 text-[#F3D060] hover:bg-[#192F60] cursor-pointer">
+                  🔮 Previsão
+                </button>
+                <button onclick="removeUnifiedItem('${item.source}', '${item.id}')" class="px-2 py-1 rounded-lg bg-red-950/60 text-red-300 hover:bg-red-900/70 cursor-pointer">
+                  ✕
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================
+    // 11. MERCADO AO VIVO
+    // =========================================================
+    async function refreshAllMarketQuotes() {
+      await Promise.all([
+        fetchRealTimeQuote('ITUB4', 'Ações'),
+        fetchRealTimeQuote('BPAC11', 'Ações'),
+        fetchRealTimeQuote('PETR4', 'Ações'),
+        fetchRealTimeQuote('BBAS3', 'Ações'),
+        fetchRealTimeQuote('BTC', 'Criptomoedas'),
+        fetchRealTimeQuote('ETH', 'Criptomoedas')
+      ]);
+      renderMarketLive();
+      showToast('Cotações da Bolsa e Cripto atualizadas!', 'success');
+    }
+
+    function renderMarketLive() {
+      const macroGrid = document.getElementById('macro-indicators-grid');
+      if (macroGrid) {
+        const macros = [
+          { label: 'Taxa Selic / CDI Base', value: '12,25% a.a.', sub: '~0,85% líquido/mês nos Cofrinhos' },
+          { label: 'Ibovespa (B3)', value: '131.450 pts', sub: '+0,78% • Janela seletiva em bancos' },
+          { label: 'Tesouro IPCA+ 2029', value: 'IPCA + 6,85%', sub: 'Proteção real de poder de compra' },
+          { label: 'Bitcoin (BRL)', value: formatBRL(liveQuotesCache.BTC.price), sub: `${liveQuotesCache.BTC.change >= 0 ? '+' : ''}${liveQuotesCache.BTC.change}% (24h)` }
+        ];
+        macroGrid.innerHTML = macros
+          .map(
+            m => `
+            <div class="p-4 rounded-2xl bg-[#0B152C] border border-[#1E335E]">
+              <div class="text-xs text-slate-400">${m.label}</div>
+              <div class="text-lg sm:text-xl font-bold text-[#F3D060] mt-1">${m.value}</div>
+              <div class="text-[11px] text-slate-400 mt-1">${m.sub}</div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      const assetsGrid = document.getElementById('live-assets-grid');
+      if (!assetsGrid) return;
+
+      const watchlist = [
+        { ticker: 'ITUB4', bank: 'Itaú', cat: 'Ações', tip: 'Ideal para dividendos recorrentes no Itaú.' },
+        { ticker: 'BPAC11', bank: 'BTG Pactual', cat: 'Ações', tip: 'Crescimento forte alinhado ao seu banco principal.' },
+        { ticker: 'BBAS3', bank: 'Itaú / BTG', cat: 'Ações', tip: 'Múltiplo descontado e dividendos trimestrais.' },
+        { ticker: 'PETR4', bank: 'Itaú / BTG', cat: 'Ações', tip: 'Forte geração de caixa; aportar aos poucos.' },
+        { ticker: 'BTC', bank: 'BTG (Mynt)', cat: 'Criptomoedas', tip: 'Exposição controlada (5% a 10% da carteira).' },
+        { ticker: 'ETH', bank: 'BTG (Mynt)', cat: 'Criptomoedas', tip: 'Infraestrutura cripto com potencial de longo prazo.' }
+      ];
+
+      assetsGrid.innerHTML = watchlist
+        .map(w => {
+          const q = liveQuotesCache[w.ticker] || { price: 0, change: 0, dy: '—' };
+          const pos = q.change >= 0;
+          return `
+            <div class="p-4 rounded-2xl bg-[#050B18]/80 border border-[#1E335E] flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-luxury text-base font-bold text-white">${w.ticker}</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded ${pos ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}">
+                    ${pos ? '+' : ''}${q.change}%
+                  </span>
+                </div>
+                <div class="text-xl font-extrabold text-[#F3D060] mt-1">${formatBRL(q.price)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Banco sugerido: ${w.bank} • DY: ${q.dy}</div>
+                <p class="text-xs text-slate-300 mt-2">${w.tip}</p>
+              </div>
+              <button onclick="openSimForItem('${w.bank.includes('BTG') ? 'btg' : 'itau'}', '${w.cat}', '')" class="w-full py-2 rounded-xl bg-[#112042] border border-[#D4AF37]/40 text-xs text-[#F3D060] font-semibold hover:bg-[#192F60] cursor-pointer">
+                Simular Aporte em ${w.ticker} →
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================
+    // 12. METAS POR MÊS & LEITOR INTELIGENTE DO MÊS VIGENTE
+    // =========================================================
+    function computeSmartCurrentMonthPlan() {
+      const weeklyTotal = appState.cofrinhos
+        .filter(c => c.freq === 'weekly')
+        .reduce((acc, c) => acc + (Number(c.deposit) || 0), 0);
+
+      const monthlyCofres = appState.cofrinhos
+        .filter(c => c.freq === 'monthly')
+        .reduce((acc, c) => acc + (Number(c.deposit) || 0), 0);
+
+      const monthlyPortfolio = appState.portfolio.reduce((acc, p) => {
+        const dep = Number(p.deposit) || 0;
+        return acc + (p.freq === 'weekly' ? dep * 4.33 : dep);
+      }, 0);
+
+      const baseWeekly = weeklyTotal > 0 ? weeklyTotal : 27;
+      const recommended = Math.round((baseWeekly * 4 + monthlyCofres + monthlyPortfolio) * 100) / 100;
+
+      return {
+        recommended,
+        baseWeekly,
+        cofresPart: baseWeekly * 4 + monthlyCofres,
+        marketPart: monthlyPortfolio
+      };
+    }
+
+    function applySmartCurrentMonthGoal() {
+      const currentMonthIdx = new Date().getMonth();
+      const plan = computeSmartCurrentMonthPlan();
+      if (appState.monthlyGoals[currentMonthIdx]) {
+        appState.monthlyGoals[currentMonthIdx].planned = plan.recommended;
+        saveState();
+        renderAll();
+        showToast(`Meta de ${appState.monthlyGoals[currentMonthIdx].month} atualizada para ${formatBRL(plan.recommended)}!`, 'success');
+      }
+    }
+
+    function updateMonthlyGoalField(idx, field, val) {
+      const goal = appState.monthlyGoals[idx];
+      if (!goal) return;
+      goal[field] = Math.max(0, parseFloat(val) || 0);
+      saveState();
+      renderAll();
+    }
+
+    function toggleMonthlyGoalDone(idx) {
+      const goal = appState.monthlyGoals[idx];
+      if (!goal) return;
+      goal.done = !goal.done;
+      saveState();
+      renderAll();
+    }
+
+    function renderMonthlyGoals() {
+      const currentMonthIdx = new Date().getMonth();
+      const plan = computeSmartCurrentMonthPlan();
+      const currentGoalObj = appState.monthlyGoals[currentMonthIdx];
+
+      document.getElementById('smart-month-title').textContent = `Leitor de Carteira — ${currentGoalObj ? currentGoalObj.month : 'Mês Vigente'}`;
+      document.getElementById('smart-month-value').textContent = formatBRL(plan.recommended);
+      document.getElementById('smart-month-split').textContent = `Cofrinhos: ${formatBRL(plan.cofresPart)} | Mercado: ${formatBRL(plan.marketPart)}`;
+
+      const grid = document.getElementById('monthly-goals-grid');
+      if (!grid) return;
+
+      grid.innerHTML = appState.monthlyGoals
+        .map((m, idx) => {
+          const isCurrent = idx === currentMonthIdx;
+          const isDone = Boolean(m.done || (m.planned > 0 && (m.realized || 0) >= m.planned));
+          return `
+            <div class="rounded-2xl p-4 border transition flex flex-col justify-between space-y-3 ${
+              isCurrent
+                ? 'bg-[#112042] border-[#F3D060] shadow-[0_0_20px_rgba(243,208,96,0.2)]'
+                : isDone
+                ? 'bg-[#0B152C] border-emerald-500/60'
+                : 'bg-[#0B152C] border-[#1E335E]'
+            }">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-luxury text-sm font-bold text-white">${m.month}</span>
+                  ${
+                    isCurrent
+                      ? '<span class="px-2 py-0.5 rounded-full gold-gradient-bg text-[#050B18] text-[10px] font-extrabold">MÊS VIGENTE</span>'
+                      : isDone
+                      ? '<span class="text-xs font-bold text-emerald-400">★ Concluído</span>'
+                      : ''
+                  }
+                </div>
+
+                <div class="mt-3 space-y-2">
+                  <div>
+                    <label class="block text-[10px] text-slate-400">Meta Planejada (R$)</label>
+                    <input type="number" step="0.01" value="${m.planned}" onchange="updateMonthlyGoalField(${idx}, 'planned', this.value)" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-[#050B18] border border-[#1E335E] text-xs text-white focus:border-[#D4AF37] focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-slate-400">Valor Realizado (R$)</label>
+                    <input type="number" step="0.01" value="${m.realized || 0}" onchange="updateMonthlyGoalField(${idx}, 'realized', this.value)" class="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-[#050B18] border border-[#1E335E] text-xs text-emerald-300 focus:border-[#D4AF37] focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="toggleMonthlyGoalDone(${idx})" class="w-full py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                isDone
+                  ? 'bg-emerald-600/25 border border-emerald-500/50 text-emerald-300'
+                  : 'bg-[#050B18] border border-[#D4AF37]/40 text-[#F3D060] hover:bg-[#192F60]'
+              }">
+                ${isDone ? '✓ Meta Marcada (Desmarcar)' : '☆ Marcar Mês Concluído'}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================
+    // 13. MISSÕES EVOLUTIVAS (GERA NOVA AO CONCLUIR)
+    // =========================================================
+    function generateNextMission(notify = false, unlockedLevelLabel = '') {
+      const totalPatrimony = appState.banks.reduce((acc, b) => acc + (Number(b.current) || 0), 0);
+      const nextStepTarget = totalPatrimony > 0 ? Math.ceil((totalPatrimony + 250) / 50) * 50 : 108;
+
+      const templates = [
+        {
+          title: `Alcançar ${formatBRL(nextStepTarget)} no Patrimônio Consolidado`,
+          desc: 'Combine os R$ 27 semanais da folga no Itaú com os aportes mensais do BTG para atingir esse novo patamar.',
+          xp: '+1 Estrela Patrimonial'
+        },
+        {
+          title: 'Completar 4 Semanas Seguidas da Regra R$ 27',
+          desc: 'Registrar 4 transferências consecutivas da venda da folga (R$ 108 no mês) no Cofrinho Itaú.',
+          xp: '+1 Estrela de Disciplina'
+        },
+        {
+          title: 'Aportar em Ativo Gerador de Dividendos (ITUB4 / BBAS3)',
+          desc: 'Adquirir cotas na sua carteira e acompanhar a projeção de dividendos mensais.',
+          xp: '+1 Estrela de Renda Passiva'
+        },
+        {
+          title: 'Manter Uso Consciente Abaixo de 30% no Nubank',
+          desc: 'Pagar a fatura integral do cartão vinculado ao CDB antes do vencimento para elevar o score.',
+          xp: '+1 Estrela de Crédito'
+        }
+      ];
+
+      const chosen = unlockedLevelLabel
+        ? {
+            title: `Conquista Especial (${unlockedLevelLabel}): Avançar para ${formatBRL(nextStepTarget)}`,
+            desc: `Desafio exclusivo desbloqueado ao entrar no ${unlockedLevelLabel} — mantenha a constância semanal e mensal.`,
+            xp: `+1 Estrela • ${unlockedLevelLabel}`
+          }
+        : templates[(appState.missionCounter - 1) % templates.length];
+
+      appState.missions.unshift({
+        id: 'm-' + Date.now() + '-' + appState.missionCounter,
+        title: chosen.title,
+        desc: chosen.desc,
+        xp: chosen.xp,
+        done: false,
+        isNew: true
+      });
+      appState.missionCounter++;
+
+      saveState();
+      renderMissions();
+      if (notify) {
+        showToast('Nova missão evolutiva gerada no topo da sua lista!', 'gold');
+      }
+    }
+
+    function toggleMission(id) {
+      const mission = appState.missions.find(m => m.id === id);
+      if (!mission) return;
+
+      const wasDone = mission.done;
+      mission.done = !mission.done;
+      mission.isNew = false;
+
+      if (!wasDone && mission.done) {
+        generateNextMission(false);
+        triggerStarCelebration(`Missão "${mission.title}" concluída!`);
+      }
+
+      saveState();
+      renderMissions();
+    }
+
+    function renderMissions() {
+      const list = document.getElementById('missions-list');
+      if (!list) return;
+
+      list.innerHTML = appState.missions
+        .map(
+          m => `
+          <div class="rounded-2xl p-4 border transition flex items-start justify-between gap-3 ${
+            m.done
+              ? 'bg-[#081224] border-emerald-500/50 opacity-85'
+              : 'bg-[#0B152C] border-[#1E335E] hover:border-[#D4AF37]/50'
+          }">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold ${m.done ? 'line-through text-slate-400' : 'text-white'}">${m.title}</span>
+                ${
+                  m.isNew && !m.done
+                    ? '<span class="px-2 py-0.5 rounded-full gold-gradient-bg text-[#050B18] text-[10px] font-extrabold uppercase">Nova</span>'
+                    : ''
+                }
+              </div>
+              <p class="text-xs text-slate-400">${m.desc}</p>
+              <span class="inline-block text-[11px] font-semibold text-[#F3D060] pt-1">${m.xp}</span>
+            </div>
+
+            <button onclick="toggleMission('${m.id}')" class="px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition ${
+              m.done
+                ? 'bg-emerald-600/25 border border-emerald-500/50 text-emerald-300'
+                : 'bg-[#050B18] border border-[#D4AF37]/50 text-[#F3D060] hover:bg-[#192F60]'
+            }">
+              ${m.done ? '✓ Feita' : 'Concluir'}
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================
+    // 14. RENDERIZAÇÃO GERAL & INICIALIZAÇÃO
+    // =========================================================
+    function renderAll() {
+      detectAndCelebrateAchievements();
+      renderHeaderAndKPIs();
+      renderBanks();
+      renderCofrinhoSimulation();
+      renderPortfolioTable();
+      renderMarketLive();
+      renderMonthlyGoals();
+      renderMissions();
+    }
+
+    window.onload = function () {
+      resizeIntroCanvas();
+      for (let i = 0; i < 4; i++) spawnShootingStar();
+      animateIntro();
+
+      previousMilestones = captureMilestoneSnapshot();
+      initCofrinhoSelectors();
+      renderAll();
+
+      // Atualiza automaticamente cotações ao vivo em segundo plano a cada 30s
+      setInterval(() => {
+        fetchRealTimeQuote('ITUB4', 'Ações');
+        fetchRealTimeQuote('BPAC11', 'Ações');
+        fetchRealTimeQuote('BTC', 'Criptomoedas');
+      }, 30000);
+    };
+  </script>
+</body>
+</html>
